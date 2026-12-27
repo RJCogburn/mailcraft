@@ -4531,6 +4531,11 @@ msgstr ""
 msgid "DOMAIN\\user or you@example.org; empty for your address"
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/forms.rs
+msgid "Daily"
+msgstr ""
+
 #. android, interface, name
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
 msgid "Dark"
@@ -10185,6 +10190,11 @@ msgstr ""
 msgid "Month"
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/forms.rs
+msgid "Monthly"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MovePerson.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingToolbar.kt
 msgid "More"
@@ -12159,7 +12169,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-msgid "Only keep your custom-domain address if both addresses are aliases of the same Microsoft mailbox."
+msgid "Only keep the address you typed if both addresses are aliases of the same Microsoft mailbox."
 msgstr ""
 
 #. interface
@@ -18056,6 +18066,11 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dav_job.rs
+msgid "The calendar server of {account} gives only part of a calendar at a time: some of its events are missing here."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/dav_job.rs
 msgid "The calendar server of {account} has a certificate that isn't trusted, so nothing was sent to it."
 msgstr ""
 
@@ -18251,6 +18266,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/dav_contacts_job.rs
 msgid "The contacts server of {account} answered with errors, so some contacts may be out of date. MailCraft will try again later."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/dav_contacts_job.rs
+msgid "The contacts server of {account} gives only part of an address book at a time: some contacts are missing here."
 msgstr ""
 
 #. interface
@@ -19334,6 +19354,11 @@ msgstr ""
 msgid "The server doesn't let this rule be changed"
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/dav_settings.rs
+msgid "The server gives only part of a calendar or an address book at a time: some of it is missing here."
+msgstr ""
+
 #. why a mail server couldn't be used
 #: crates/net/src/sync.rs
 msgid "The server has at least {total} folders: one run reads the first {max}, and leaves out the rest, from \"{first}\" on"
@@ -20060,7 +20085,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
-msgid "These settings will no longer be {provider}'s: MailCraft will treat this account as one with your own identity provider, starting from the values above, and you'll sign in again."
+msgid "These settings will no longer be {provider}'s: MailCraft will treat this account as one with your own identity provider. Enter its addresses, and sign in again."
 msgstr ""
 
 #. interface
@@ -20784,8 +20809,8 @@ msgstr ""
 msgid "This message came from outside your organisation."
 msgstr ""
 
-#. interface, what a command says
-#: crates/engine/src/cmd/calendar/invitation.rs crates/ui-egui/src/reading/invitation.rs
+#. what a command says
+#: crates/engine/src/cmd/calendar/invitation.rs
 msgid "This message carries no invitation."
 msgstr ""
 
@@ -22137,6 +22162,11 @@ msgstr ""
 msgid "Week starts on"
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/forms.rs
+msgid "Weekly"
+msgstr ""
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
 msgid "What MailCraft sends, and to whom"
@@ -22588,6 +22618,11 @@ msgstr ""
 #. name
 #: crates/ui-egui/src/account_setup.rs
 msgid "Yahoo Mail"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/forms.rs
+msgid "Yearly"
 msgstr ""
 
 #. interface
@@ -23808,6 +23843,11 @@ msgid "expected and replacement must be on one line"
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/forms.rs
+msgid "fifth"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
 msgid "files from an earlier change of the mailbox's encryption are still beside it; nothing was changed: File › Info lists them, and can remove them or move them aside"
 msgstr ""
@@ -23815,6 +23855,11 @@ msgstr ""
 #. what a command says
 #: crates/model/src/oauth.rs
 msgid "find your identity provider's sign-in addresses (Discover), or enter them"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/forms.rs
+msgid "first"
 msgstr ""
 
 #. interface
@@ -23903,6 +23948,11 @@ msgstr ""
 #. what a command says
 #: crates/model/src/mailbox.rs
 msgid "folders are nested too deeply"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/forms.rs
+msgid "fourth"
 msgstr ""
 
 #. interface
@@ -24223,6 +24273,11 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/opened_message.rs
 msgid "larger than {mb} MB: bring it in with File › Import"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/forms.rs
+msgid "last"
 msgstr ""
 
 #. what a command says
@@ -24907,6 +24962,11 @@ msgstr ""
 #. what a command says
 #: crates/engine/src/cmd/graph_switch.rs
 msgid "save the mailbox to a file first: the switch keeps a copy of it beside that file"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/forms.rs
+msgid "second"
 msgstr ""
 
 #. why a command can't run
@@ -26573,6 +26633,11 @@ msgstr ""
 msgid "these settings are for another account, not for {who}"
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/forms.rs
+msgid "third"
+msgstr ""
+
 #. what a command says
 #: crates/engine/src/import_pst.rs
 msgid "this .pst file has a password: give it to import the file"
@@ -26809,13 +26874,13 @@ msgid "this message is in the Snoozed folder already"
 msgstr ""
 
 #. what a command says
-#: crates/engine/src/cmd/calendar/invitation.rs
-msgid "this message isn't downloaded yet: open it once you're online, then answer its invitation"
+#: crates/engine/src/cmd/compose.rs
+msgid "this message isn't downloaded yet: open it once you're online, then reply to it or forward it"
 msgstr ""
 
 #. what a command says
-#: crates/engine/src/cmd/compose.rs
-msgid "this message isn't downloaded yet: open it once you're online, then reply to it or forward it"
+#: crates/engine/src/cmd/calendar/invitation.rs
+msgid "this message isn't downloaded yet: open it once you're online, then try again"
 msgstr ""
 
 #. what a command says
@@ -28551,7 +28616,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. interface
-#: crates/ui-egui/src/people_view.rs
+#: crates/ui-egui/src/find_replace.rs crates/ui-egui/src/people_view.rs
 msgid "{n} of {total}"
 msgstr ""
 
