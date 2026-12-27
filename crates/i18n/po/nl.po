@@ -4211,6 +4211,12 @@ msgid "Choose default signatures"
 msgstr "Standaardhandtekeningen kiezen"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "Choose one theme for when your system is light and one for when it is dark. Off, one theme is used all the time."
+msgstr "Kies een thema voor als uw systeem licht is en een voor als het donker is. Uit: altijd hetzelfde thema."
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Choose the kind of account"
@@ -7483,6 +7489,12 @@ msgid "Follow system"
 msgstr "Systeem volgen"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "Follow the system's light or dark setting"
+msgstr "De lichte of donkere instelling van het systeem volgen"
+
+#. interface
 #: crates/ui-egui/src/alerts.rs crates/ui-egui/src/reminders.rs
 #, fuzzy
 msgid "Follow up"
@@ -10733,6 +10745,12 @@ msgstr "E-mail, agenda, personen en taken, van de grond af geschreven in Rust. H
 #, fuzzy
 msgid "Mail, or the module that was open when MailCraft was closed: Mail, Calendar, People or Tasks."
 msgstr "E-mail, of de module die open was toen MailCraft werd gesloten: E-mail, Agenda, Personen of Taken."
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "MailCraft always uses {theme}, whether your system is light or dark."
+msgstr "MailCraft gebruikt altijd {theme}, of uw systeem nu licht of donker is."
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
@@ -23238,7 +23256,7 @@ msgid "There is no such account"
 msgstr "Er is niet zo'n account"
 
 #. interface
-#: crates/ui-egui/src/themes.rs
+#: crates/ui-egui/src/themes.rs crates/ui-egui/src/themes/follow.rs
 #, fuzzy
 msgid "There is no theme with that name."
 msgstr "Er is geen thema met die naam."
@@ -26009,6 +26027,18 @@ msgid "When opened"
 msgstr "Bij openen"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "When the system is dark:"
+msgstr "Als het systeem donker is:"
+
+#. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "When the system is light:"
+msgstr "Als het systeem licht is:"
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "When this account's sign-in lacks the permission, MailCraft asks for it. Turn off to stop being asked; File › Info › Ask again still asks."
@@ -26841,6 +26871,18 @@ msgstr "Uw eigen naam."
 #, fuzzy
 msgid "Your smartcard needs its PIN to open this message."
 msgstr "Uw smartcard heeft zijn PIN nodig om dit bericht te openen."
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "Your system is dark now, so MailCraft uses {theme}."
+msgstr "Uw systeem is nu donker, dus MailCraft gebruikt {theme}."
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "Your system is light now, so MailCraft uses {theme}."
+msgstr "Uw systeem is nu licht, dus MailCraft gebruikt {theme}."
 
 #. interface
 #: crates/ui-egui/src/mail_view.rs
@@ -33824,6 +33866,18 @@ msgstr "{size} · niet versleuteld"
 #, fuzzy
 msgid "{subject} - Message"
 msgstr "{subject} - Bericht"
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "{theme} is used when your system is dark."
+msgstr "{theme} wordt gebruikt als uw systeem donker is."
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "{theme} is used when your system is light."
+msgstr "{theme} wordt gebruikt als uw systeem licht is."
 
 #. interface
 #: crates/ui-egui/src/reminders.rs

@@ -1,0 +1,1 @@
+- Themes can follow your system: choose one for when it is light and one for when it is dark, and a line under the box always says which is used and why ([#1203](https://github.com/GITHUB_REPOSITORY/issues/1203)).

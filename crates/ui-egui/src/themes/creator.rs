@@ -186,8 +186,12 @@ fn form(app: &mut MailApp, ui: &mut Ui, draft: &mut Draft) -> bool {
     if ui.add_enabled(ready, egui::Button::new(button)).clicked()
         && let Some(name) = name
     {
+        let following = super::follow::following(&app.ui);
         match app.run("ui.importTheme", json!({"theme": draft.value(&name)})) {
-            Ok(_) => return true,
+            Ok(_) => {
+                super::follow::added(app, following);
+                return true;
+            }
             Err(e) => draft.refused = Some(e),
         }
     }

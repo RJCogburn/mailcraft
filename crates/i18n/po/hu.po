@@ -4318,6 +4318,12 @@ msgid "Choose default signatures"
 msgstr "Az alapértelmezett aláírások kiválasztása"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "Choose one theme for when your system is light and one for when it is dark. Off, one theme is used all the time."
+msgstr "Válasszon egy témát a világos és egyet a sötét rendszerhez. Kikapcsolva mindig ugyanaz a téma van használatban."
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Choose the kind of account"
@@ -7706,6 +7712,12 @@ msgid "Follow system"
 msgstr "Rendszerbeállítás követése"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "Follow the system's light or dark setting"
+msgstr "A rendszer világos vagy sötét beállításának követése"
+
+#. interface
 #: crates/ui-egui/src/alerts.rs crates/ui-egui/src/reminders.rs
 #, fuzzy
 msgid "Follow up"
@@ -11041,6 +11053,12 @@ msgstr "Mail, calendar, people and tasks, written from screw in Rust. Ez fut nat
 #, fuzzy
 msgid "Mail, or the module that was open when MailCraft was closed: Mail, Calendar, People or Tasks."
 msgstr "Levelezés, vagy a modul, amely a MailCraft bezárásakor nyitva volt: Levelezés, Naptár, Névjegyek vagy Feladatok."
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "MailCraft always uses {theme}, whether your system is light or dark."
+msgstr "A MailCraft mindig ezt használja: {theme}, akár világos, akár sötét a rendszer."
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
@@ -23802,7 +23820,7 @@ msgid "There is no such account"
 msgstr "Nincs ilyen fiók"
 
 #. interface
-#: crates/ui-egui/src/themes.rs
+#: crates/ui-egui/src/themes.rs crates/ui-egui/src/themes/follow.rs
 #, fuzzy
 msgid "There is no theme with that name."
 msgstr "Nincs ilyen nevű téma."
@@ -26605,6 +26623,18 @@ msgid "When opened"
 msgstr "Megnyitáskor"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "When the system is dark:"
+msgstr "Ha a rendszer sötét:"
+
+#. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "When the system is light:"
+msgstr "Ha a rendszer világos:"
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "When this account's sign-in lacks the permission, MailCraft asks for it. Turn off to stop being asked; File › Info › Ask again still asks."
@@ -27449,6 +27479,18 @@ msgstr "A saját neved."
 #, fuzzy
 msgid "Your smartcard needs its PIN to open this message."
 msgstr "Az intelligens kártyának szüksége van a PIN-kódjára a levél megnyitásához."
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "Your system is dark now, so MailCraft uses {theme}."
+msgstr "A rendszer most sötét, ezért a MailCraft ezt használja: {theme}."
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "Your system is light now, so MailCraft uses {theme}."
+msgstr "A rendszer most világos, ezért a MailCraft ezt használja: {theme}."
 
 #. interface
 #: crates/ui-egui/src/mail_view.rs
@@ -34450,6 +34492,18 @@ msgstr "{size} · nem titkosított"
 #, fuzzy
 msgid "{subject} - Message"
 msgstr "{subject} - Üzenet"
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "{theme} is used when your system is dark."
+msgstr "Sötét rendszernél használt téma: {theme}."
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "{theme} is used when your system is light."
+msgstr "Világos rendszernél használt téma: {theme}."
 
 #. interface
 #: crates/ui-egui/src/reminders.rs

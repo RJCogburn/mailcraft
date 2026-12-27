@@ -2214,7 +2214,8 @@ pub(crate) fn menu_contents(ui: &mut Ui, app: &mut MailApp, menu: Menu) {
             mi(ui, app, "Expand All Groups", "view.expandAllGroups", json!({}));
         }
         Menu::Theme => {
-            let theme = crate::themes::in_use(&app.ui).is_none().then_some(app.ui.theme);
+            let plain = crate::themes::follow::following(&app.ui) || crate::themes::in_use(&app.ui).is_none();
+            let theme = plain.then_some(app.ui.theme);
             for a in crate::theme::Appearance::ALL {
                 mi_check(ui, app, a.label(), Some(a) == theme, "ui.theme", json!({"value": a.code()}));
             }

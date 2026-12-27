@@ -15,6 +15,9 @@ fn options_window() -> Window {
     let mut w = testing::window("view.mail");
     w.state_mut().execute("ui.backstage", json!({"value": true, "page": "options"})).unwrap();
     w.run_steps(5);
+    // (The themes above it can leave the row below the window's edge.)
+    w.get_by_role_and_label(Role::RadioButton, tl!("Custom color")).scroll_to_me();
+    w.run_steps(20);
     w
 }
 

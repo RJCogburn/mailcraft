@@ -1097,8 +1097,9 @@ fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     {
         let _ = app.run("ui.accentTitleBar", json!({"on": bar}));
     }
-    // (A page in the browser has no frame of its own.)
-    if !cfg!(target_arch = "wasm32") {
+    // (A page in the browser has no frame of its own, and a theme that follows the system has the
+    // frame in step with both.)
+    if !cfg!(target_arch = "wasm32") && !crate::themes::follow::following(&app.ui) {
         let mut frame = app.ui.system_frame;
         if ui
             .checkbox(&mut frame, tl!("Match the window frame to the system's light or dark setting"))

@@ -1673,6 +1673,8 @@ fn a_long_list_of_remembered_senders_is_folded_and_paged() {
     // Folded, with the count; the rows of the page below are still there.
     assert!(says(&harness, "Pictures are always downloaded from (46):") && !says(&harness, "sender00@"));
     assert!(says(&harness, "Show sender images from Gravatar"));
+    harness.get_by_label_contains("Pictures are always downloaded from").scroll_to_me();
+    harness.run_steps(20);
     harness.get_by_label_contains("Pictures are always downloaded from").click();
     harness.run_steps(3);
     let page = |harness: &Window| ["sender00@", "sender19@", "sender20@", "sender39@", "sender40@", "@kite.example"].map(|s| says(harness, s));

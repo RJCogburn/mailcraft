@@ -13,12 +13,15 @@ use egui::{Rect, Sense, Stroke, Ui, pos2, vec2};
 use mailcraft_model::theme_file::{EXTENSION, MAX_BYTES, MAX_THEMES, Part, Refused, ThemeFile};
 use serde_json::{Value, json};
 
-use crate::theme::{ThemeChoice, Themed, Tokens, regular};
+use crate::theme::{Appearance, ThemeChoice, Themed, Tokens, regular};
 use crate::{MailApp, UiState, files};
 
 mod creator;
 #[cfg(test)]
 mod creator_tests;
+pub mod follow;
+#[cfg(test)]
+mod follow_tests;
 
 /// What a file dialog for a theme is opened for.
 pub const PURPOSE: &str = "theme";
@@ -67,9 +70,10 @@ fn find<'a>(ui: &'a UiState, name: &str) -> Option<&'a ThemeFile> {
 }
 
 /// The theme in use; none when it is one of the plain appearances ([`UiState::theme`]), as it is
-/// when the name kept is of no theme there is.
+/// when the name kept is of no theme there is. While the look follows the system, the one for the
+/// system's setting now ([`follow`]).
 pub fn in_use(ui: &UiState) -> Option<&ThemeFile> {
-    if ui.theme_file.is_empty() { None } else { find(ui, &ui.theme_file) }
+    if follow::following(ui) { follow::side(ui, ui.system_dark).1 } else { find(ui, &ui.theme_file) }
 }
 
 /// [`in_use`], as the window is drawn in it.
@@ -85,8 +89,13 @@ fn themed(ui: &UiState, theme: &ThemeFile) -> Themed {
 
 /// What the owner picked for the look of the window.
 pub(crate) fn choice(ui: &UiState) -> ThemeChoice {
+    let appearance = match ui.theme {
+        // (A light look with a palette of its own, which `System` would draw as plain Light.)
+        Appearance::System if !ui.system_dark && follow::side(ui, false).0 == Appearance::ClassicLight => Appearance::ClassicLight,
+        chosen => chosen,
+    };
     ThemeChoice {
-        appearance: ui.theme,
+        appearance,
         accent: ui.accent,
         custom: ui.custom_accent,
         high_contrast: ui.high_contrast,
@@ -151,7 +160,8 @@ pub(crate) fn command(app: &mut MailApp, id: &str, p: &Value) -> Option<Result<V
                 .enumerate()
                 .map(|(i, t)| json!({"name": t.name(), "base": if t.dark() { "dark" } else { "light" }, "builtIn": i < built_in().len()}))
                 .collect();
-            Ok(json!({"themes": list, "using": using}))
+            let (light, dark) = (app.ui.follow.light.value(false), app.ui.follow.dark.value(true));
+            Ok(json!({"themes": list, "using": using, "followsSystem": follow::following(&app.ui), "light": light, "dark": dark}))
         }
         "ui.useTheme" => name().and_then(|name| {
             let theme = find(&app.ui, name).ok_or_else(none)?.name().to_string();
@@ -172,6 +182,7 @@ pub(crate) fn command(app: &mut MailApp, id: &str, p: &Value) -> Option<Result<V
             if gone.is_named(&app.ui.theme_file) {
                 app.ui.theme_file.clear();
             }
+            follow::removed(&mut app.ui, &gone);
             Ok(json!({"removed": gone.name()}))
         }),
         _ => return None,
@@ -263,6 +274,7 @@ fn write(_: &str, _: &[u8]) -> Result<(), String> {
 
 /// Take in the file the owner picked, or say why not.
 pub(crate) fn picked(app: &mut MailApp, bytes: Result<Vec<u8>, String>) -> Result<Value, String> {
+    let following = follow::following(&app.ui);
     let r = bytes.and_then(|bytes| add(app, ThemeFile::parse(&bytes)));
     app.theme_note = r.as_ref().err().cloned();
     match &r {
@@ -271,6 +283,9 @@ pub(crate) fn picked(app: &mut MailApp, bytes: Result<Vec<u8>, String>) -> Resul
             app.status(crate::i18n::fmt(tl!("Added the theme {name}"), &[("name", &name)]));
         }
         Err(e) => app.status(e.clone()),
+    }
+    if r.is_ok() {
+        follow::added(app, following);
     }
     r
 }
@@ -291,7 +306,8 @@ pub(crate) fn read(path: &str) -> Result<Vec<u8>, String> {
 /// The themes in the ribbon's list, after the appearances.
 pub(crate) fn choices(app: &mut MailApp, ui: &mut Ui) {
     ui.separator();
-    let using = in_use(&app.ui).map(|t| t.name().to_string());
+    // (While they follow the system no single one is chosen: the menu's first line is ticked.)
+    let using = in_use(&app.ui).filter(|_| !follow::following(&app.ui)).map(|t| t.name().to_string());
     let names: Vec<String> = all(&app.ui).map(|t| t.name().to_string()).collect();
     for name in names {
         if ui.selectable_label(using.as_deref() == Some(name.as_str()), label(&name)).clicked() {
@@ -307,37 +323,71 @@ fn label(name: &str) -> &str {
 }
 
 /// A visual picker for the Options page. Each card paints a small window preview, rather than
-/// asking the owner to remember a theme by name.
-pub(crate) fn picker(app: &mut MailApp, ui: &mut Ui, current: &Tokens) {
-    let using = in_use(&app.ui).map(|theme| theme.name().to_string());
+/// asking the owner to remember a theme by name. Either one theme is chosen of them all, or one
+/// for each of the system's settings: the page never shows a choice that isn't used.
+pub(crate) fn picker(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
+    ui.vertical(|ui| pick(app, ui, t));
+}
 
+fn pick(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
+    let mut following = follow::following(&app.ui);
+    if ui
+        .checkbox(&mut following, tl!("Follow the system's light or dark setting"))
+        .on_hover_text(tl!("Choose one theme for when your system is light and one for when it is dark. Off, one theme is used all the time."))
+        .changed()
+    {
+        follow::turn(app, following);
+    }
+    // (Right under the box: which theme counts is said before the themes are.)
+    ui.label(follow::said(&app.ui));
+    if follow::following(&app.ui) {
+        ui.label(tl!("When the system is light:"));
+        cards(app, ui, t, Some(false));
+        ui.label(tl!("When the system is dark:"));
+        cards(app, ui, t, Some(true));
+    } else {
+        cards(app, ui, t, None);
+    }
+}
+
+/// The cards of every theme, or of those for a `side` of the system's setting (dark or not).
+fn cards(app: &mut MailApp, ui: &mut Ui, current: &Tokens, side: Option<bool>) {
+    let (plain, using) = match side {
+        Some(dark) => follow::side(&app.ui, dark),
+        None => (app.ui.theme, in_use(&app.ui)),
+    };
+    let using = using.map(|theme| theme.name().to_string());
     let choice = choice(&app.ui);
-    let system_dark = crate::theme::main_system_theme(ui.ctx()).map_or(current.dark, |system| system == egui::Theme::Dark);
-
+    let chosen = |single: (&str, Value), pick: Value| match side {
+        Some(true) => ("ui.theme".to_string(), json!({"value": "system", "dark": pick})),
+        Some(false) => ("ui.theme".to_string(), json!({"value": "system", "light": pick})),
+        None => (single.0.to_string(), single.1),
+    };
+    let mut run = None;
     ui.horizontal_wrapped(|ui| {
-        for appearance in crate::theme::Appearance::ALL {
-            let dark = match appearance {
-                crate::theme::Appearance::System => system_dark,
-                crate::theme::Appearance::Dark => true,
-                crate::theme::Appearance::Light | crate::theme::Appearance::ClassicLight => false,
-            };
+        for appearance in [Appearance::Light, Appearance::ClassicLight, Appearance::Dark] {
+            let dark = appearance == Appearance::Dark;
+            if side.is_some_and(|side| side != dark) {
+                continue;
+            }
             let preview = ThemeChoice { appearance, themed: None, ..choice }.palette().tokens(dark);
-            let selected = using.is_none() && app.ui.theme == appearance;
-            let label = tl!(appearance.label()).to_string();
-            if theme_card(ui, &label, &preview, selected, current) {
-                let _ = app.run("ui.theme", json!({"value": appearance.code()}));
+            let selected = using.is_none() && plain == appearance;
+            if theme_card(ui, tl!(appearance.label()), &preview, selected, current) {
+                run = Some(chosen(("ui.theme", json!({"value": appearance.code()})), appearance.code().into()));
             }
         }
-
-        let themes: Vec<(String, Themed)> = all(&app.ui).map(|theme| (theme.name().to_string(), themed(&app.ui, theme))).collect();
-        for (name, themed) in themes {
+        for theme in all(&app.ui).filter(|theme| side.is_none_or(|dark| theme.dark() == dark)) {
+            let themed = themed(&app.ui, theme);
             let preview = ThemeChoice { themed: Some(themed), ..choice }.palette().tokens(themed.dark());
-            let selected = using.as_deref() == Some(name.as_str());
-            if theme_card(ui, label(&name), &preview, selected, current) {
-                let _ = app.run("ui.useTheme", json!({"name": name}));
+            let selected = using.as_deref() == Some(theme.name());
+            if theme_card(ui, label(theme.name()), &preview, selected, current) {
+                run = Some(chosen(("ui.useTheme", json!({"name": theme.name()})), json!({"theme": theme.name()})));
             }
         }
     });
+    if let Some((id, params)) = run {
+        let _ = app.run(&id, params);
+    }
 }
 
 fn theme_card(ui: &mut Ui, name: &str, preview: &Tokens, selected: bool, outer: &Tokens) -> bool {

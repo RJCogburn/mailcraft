@@ -170,6 +170,7 @@ fn a_theme_goes_out_to_a_file_and_comes_back() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("Night.mailcrafttheme");
     let mut a = app_picking(&path);
+    a.execute("ui.theme", json!({"value": "light"})).unwrap();
     a.execute("ui.importTheme", json!({"theme": theme("Night")})).unwrap();
     a.run("ui.exportTheme", json!({})).unwrap();
     a.execute("ui.removeTheme", json!({"name": "Night"})).unwrap();

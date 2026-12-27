@@ -10,6 +10,14 @@ picker for the swatch you press or by typing a code. A live picture shows the re
 couldn't be read on, or a name MailCraft's own themes have, is said before you save. A theme of yours
 with the same name is only replaced by the button that says **Replace Theme**.
 
+**One theme, or two that follow the system.** With **Follow the system's light or dark setting**
+ticked you choose one theme for when your system is light and one for when it is dark, and MailCraft
+changes with it. Unticked, the one theme you choose is used all the time, whatever the system does. Only
+one of the two is ever in effect, and the line under the box says which theme is used and why. Ticking it
+puts the theme you see on its own side; unticking it keeps the theme you see; choosing a single theme
+elsewhere (the ribbon, a script) unticks it. A theme you create or import while it is ticked goes to the
+side it was made for. **High contrast** still stands before any theme.
+
 No file is needed just to pick a color. Under the themes, **Accent** sets your own, and **Show the
 accent color on the title bar** puts it on the title bar and the row of tabs, in any theme and in
 place of a theme's `titleBar`. Parchment, Harbour, Forest, Desert and Ocean have an accent of their

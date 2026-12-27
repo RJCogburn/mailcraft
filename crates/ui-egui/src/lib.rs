@@ -1366,6 +1366,13 @@ pub struct UiState {
     /// The name of the theme that is data in use (#1203), in place of `theme`; empty for none.
     #[serde(deserialize_with = "themes::kept::name")]
     pub theme_file: String,
+    /// The themes for a light and a dark system, used while the look follows it
+    /// ([`themes::follow`]).
+    #[serde(rename = "systemThemes")]
+    pub follow: themes::follow::Pair,
+    /// Whether the system is dark now, as the main window was last told; not a setting.
+    #[serde(skip)]
+    pub system_dark: bool,
     /// The owner's own themes ([`themes`]).
     #[serde(with = "themes::kept")]
     pub themes: Vec<mailcraft_model::theme_file::ThemeFile>,
@@ -1596,6 +1603,8 @@ impl Default for UiState {
             own_accent: false,
             system_frame: false,
             theme_file: String::new(),
+            follow: themes::follow::Pair::default(),
+            system_dark: false,
             themes: Vec::new(),
             dark_style: theme::DarkStyle::default(),
             start_view: start_view::StartView::default(),
@@ -1755,7 +1764,12 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         r#"{"word": string} — ignore the word until MailCraft quits (not saved). A duplicate is a success. A full list (10000 words) is an error. Answers {"word", "ignored": true}"#,
     ),
     ("ui.dictionary.list", "List Dictionary", "File › Options", r#"{} — the custom dictionary, the owner's words. Answers {"words": [string]}"#),
-    ("ui.theme", "Interface Theme", "File › Options", r#"{"value": "light"|"classicLight"|"dark"|"system"}"#),
+    (
+        "ui.theme",
+        "Interface Theme",
+        "File › Options",
+        r#"{"value": "light"|"classicLight"|"dark"|"system", "light"?: "light"|"classicLight"|{"theme": name}, "dark"?: "dark"|{"theme": name}} — with system, `light` and `dark` are what is shown when the system is light and when it is dark"#,
+    ),
     (
         "ui.themes",
         "List Themes",
@@ -4204,6 +4218,8 @@ impl MailApp {
                 Ok(json!({}))
             }
             "ui.theme" => match s("value").and_then(theme::Appearance::from_code) {
+                Some(theme::Appearance::System) => themes::follow::start(self, p),
+                Some(_) if p.get("light").is_some() || p.get("dark").is_some() => Err("`light` and `dark` go with `system`".into()),
                 Some(a) => {
                     self.ui.theme = a;
                     self.ui.theme_file.clear();
@@ -7329,8 +7345,9 @@ impl MailApp {
             self.styled = true;
         }
         // Settled from the main window's input, so every window has the same theme.
-        let choice = themes::choice(&self.ui);
         let system = theme::main_system_theme(ctx);
+        self.ui.system_dark = system == Some(egui::Theme::Dark);
+        let choice = themes::choice(&self.ui);
         let preference = choice.preference(system);
         window_frame::follow(ctx, self.ui.system_frame, preference, system);
         if self.applied_theme != Some((preference, choice)) {

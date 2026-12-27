@@ -4313,6 +4313,12 @@ msgid "Choose default signatures"
 msgstr "Scegli firme predefinite"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "Choose one theme for when your system is light and one for when it is dark. Off, one theme is used all the time."
+msgstr "Scegli un tema per quando il sistema è chiaro e uno per quando è scuro. Se disattivato, si usa sempre un solo tema."
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Choose the kind of account"
@@ -7712,6 +7718,12 @@ msgid "Follow system"
 msgstr "Segui il sistema"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "Follow the system's light or dark setting"
+msgstr "Segui l'impostazione chiara o scura del sistema"
+
+#. interface
 #: crates/ui-egui/src/alerts.rs crates/ui-egui/src/reminders.rs
 #, fuzzy
 msgid "Follow up"
@@ -11041,6 +11053,12 @@ msgstr "Posta, calendario, persone e attività, scritti da zero in Rust. Funzion
 #, fuzzy
 msgid "Mail, or the module that was open when MailCraft was closed: Mail, Calendar, People or Tasks."
 msgstr "Posta, o il modulo aperto alla chiusura di MailCraft: Posta, Calendario, Contatti o Attività."
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "MailCraft always uses {theme}, whether your system is light or dark."
+msgstr "MailCraft usa sempre {theme}, che il sistema sia chiaro o scuro."
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
@@ -23787,7 +23805,7 @@ msgid "There is no such account"
 msgstr "Questo account non esiste"
 
 #. interface
-#: crates/ui-egui/src/themes.rs
+#: crates/ui-egui/src/themes.rs crates/ui-egui/src/themes/follow.rs
 #, fuzzy
 msgid "There is no theme with that name."
 msgstr "Non esiste alcun tema con questo nome."
@@ -26583,6 +26601,18 @@ msgid "When opened"
 msgstr "All'apertura"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "When the system is dark:"
+msgstr "Quando il sistema è scuro:"
+
+#. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "When the system is light:"
+msgstr "Quando il sistema è chiaro:"
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "When this account's sign-in lacks the permission, MailCraft asks for it. Turn off to stop being asked; File › Info › Ask again still asks."
@@ -27431,6 +27461,18 @@ msgstr "Il suo stesso nome."
 #, fuzzy
 msgid "Your smartcard needs its PIN to open this message."
 msgstr "La tua smart card richiede il suo PIN per aprire questo messaggio."
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "Your system is dark now, so MailCraft uses {theme}."
+msgstr "Il sistema ora è scuro, quindi MailCraft usa {theme}."
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "Your system is light now, so MailCraft uses {theme}."
+msgstr "Il sistema ora è chiaro, quindi MailCraft usa {theme}."
 
 #. interface
 #: crates/ui-egui/src/mail_view.rs
@@ -34425,6 +34467,18 @@ msgstr "{size} · non crittografato"
 #, fuzzy
 msgid "{subject} - Message"
 msgstr "{subject} - Messaggio"
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "{theme} is used when your system is dark."
+msgstr "{theme} si usa quando il sistema è scuro."
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "{theme} is used when your system is light."
+msgstr "{theme} si usa quando il sistema è chiaro."
 
 #. interface
 #: crates/ui-egui/src/reminders.rs

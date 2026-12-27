@@ -20,6 +20,8 @@ fn creating(ui: UiState, height: f32) -> Window {
     let mut app = MailApp::new(Session::at(mailcraft_engine::sample::mailbox(NOW, 0), NOW, 0), Services::default());
     app.autosave = false;
     app.ui.themes = ui.themes;
+    // One theme all the time; making one while they follow the system: `follow_tests`.
+    app.execute("ui.theme", json!({"value": "light"})).unwrap();
     app.execute("ui.backstage", json!({"page": "options"})).unwrap();
     let mut h = Harness::builder().with_accessibility_check(false).allow_missing_glyphs().with_size(egui::vec2(1280.0, height)).build_ui_state(
         |ui, app: &mut MailApp| {

@@ -4312,6 +4312,12 @@ msgid "Choose default signatures"
 msgstr "选择默认签名"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "Choose one theme for when your system is light and one for when it is dark. Off, one theme is used all the time."
+msgstr "为系统的浅色模式和深色模式各选择一个主题。关闭后始终使用同一个主题。"
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Choose the kind of account"
@@ -7703,6 +7709,12 @@ msgid "Follow system"
 msgstr "跟随系统"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "Follow the system's light or dark setting"
+msgstr "跟随系统的浅色或深色设置"
+
+#. interface
 #: crates/ui-egui/src/alerts.rs crates/ui-egui/src/reminders.rs
 #, fuzzy
 msgid "Follow up"
@@ -11034,6 +11046,12 @@ msgstr "邮件、日历、联系人和任务程序，完全使用 Rust 编写。
 #, fuzzy
 msgid "Mail, or the module that was open when MailCraft was closed: Mail, Calendar, People or Tasks."
 msgstr "邮件，或 MailCraft 关闭时打开的模块：邮件、日历、联系人 或 任务。"
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "MailCraft always uses {theme}, whether your system is light or dark."
+msgstr "无论系统是浅色还是深色，MailCraft 始终使用{theme}。"
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
@@ -23778,7 +23796,7 @@ msgid "There is no such account"
 msgstr "没有该账户"
 
 #. interface
-#: crates/ui-egui/src/themes.rs
+#: crates/ui-egui/src/themes.rs crates/ui-egui/src/themes/follow.rs
 #, fuzzy
 msgid "There is no theme with that name."
 msgstr "没有该名称的主题。"
@@ -26568,6 +26586,18 @@ msgid "When opened"
 msgstr "打开时"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "When the system is dark:"
+msgstr "系统为深色时："
+
+#. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "When the system is light:"
+msgstr "系统为浅色时："
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "When this account's sign-in lacks the permission, MailCraft asks for it. Turn off to stop being asked; File › Info › Ask again still asks."
@@ -27416,6 +27446,18 @@ msgstr "您自己的姓名。"
 #, fuzzy
 msgid "Your smartcard needs its PIN to open this message."
 msgstr "您的智能卡需要其 PIN 才能打开此邮件。"
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "Your system is dark now, so MailCraft uses {theme}."
+msgstr "您的系统现在是深色，因此 MailCraft 使用{theme}。"
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "Your system is light now, so MailCraft uses {theme}."
+msgstr "您的系统现在是浅色，因此 MailCraft 使用{theme}。"
 
 #. interface
 #: crates/ui-egui/src/mail_view.rs
@@ -34263,6 +34305,18 @@ msgstr "{size} · 未加密"
 #, fuzzy
 msgid "{subject} - Message"
 msgstr "{subject} - 邮件"
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "{theme} is used when your system is dark."
+msgstr "系统为深色时使用{theme}。"
+
+#. interface
+#: crates/ui-egui/src/themes/follow.rs
+#, fuzzy
+msgid "{theme} is used when your system is light."
+msgstr "系统为浅色时使用{theme}。"
 
 #. interface
 #: crates/ui-egui/src/reminders.rs
