@@ -218,10 +218,10 @@ fn links(mb: &Mailbox, account: Id) -> Vec<GraphLink> {
 /// How many changes made in `account` its server hasn't heard of yet ([`super::account::unpushed`]
 /// for an account kept in step through Graph).
 pub fn unpushed(s: &Session, account: Id) -> usize {
-    folder_changes(&s.mailbox, account, 0).1
-        + graph_up::message_changes(s, account, 0).1
-        + super::graph_drafts::pending(&s.mailbox, account)
-        + super::graph_place::place_changes(s, account, 0).1
+    // (The messages' changes and the drafts' in one walk, which looks again only into the chunks
+    // of mail changed since the last: #2594.)
+    let (messages, drafts) = graph_up::counts(s, account);
+    folder_changes(&s.mailbox, account, 0).1 + messages + drafts + super::graph_place::place_changes(s, account, 0).1
 }
 
 /// The server id of the folder a folder of `account` lies in, as the server would have it:
@@ -312,7 +312,14 @@ pub fn graph_fetch_request(s: &Session, account: Id, message: Option<Id>, most: 
             let asked = graph_down::still_to_fetch(&s.mailbox, m) || s.asked_for_save(id);
             m.server.as_ref().filter(|_| asked).map(|server| vec![server.id.clone()]).unwrap_or_default()
         }
-        None => graph_down::fetch_queue_passing_over(&s.mailbox, account, most.clamp(1, 100), s.now(), &s.graph_unfetchable),
+        None => graph_down::fetch_queue_passing_over(
+            &s.mailbox,
+            account,
+            most.clamp(1, 100),
+            s.now(),
+            &s.graph_unfetchable,
+            super::device_limits::whole_after(s, account),
+        ),
     };
     let shared = shared_mailbox(s, account)?;
     Ok(GraphFetchRequest { account, email: a.email.clone(), shared, ids, background: message.is_none(), ..Default::default() })
