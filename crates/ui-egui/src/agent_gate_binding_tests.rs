@@ -920,11 +920,12 @@ fn a_question_about_adding_a_theme_says_what_it_replaces() {
     let mut a = app();
     a.execute("ui.importTheme", theme("Dusk")).unwrap();
     let (_, rx) = agent(&mut a, "ui.importTheme", theme("DUSK"));
-    assert!(a.asking[0].what.contains("replaces the owner's theme \u{201c}Dusk\u{201d}"), "{}", a.asking[0].what);
+    let said = crate::agent_gate::replaces(&a.asking[0]).unwrap();
+    assert_eq!(said, "This replaces your theme “Dusk”, which can't be undone.");
     answer(&mut a, true);
     assert_eq!(rx.try_recv().unwrap()["ok"], true);
     let (_, _rx) = agent(&mut a, "ui.importTheme", theme("Dawn"));
-    assert!(!a.asking[0].what.contains("replaces"), "{}", a.asking[0].what);
+    assert_eq!(crate::agent_gate::replaces(&a.asking[0]), None);
     answer(&mut a, false);
     // However the call is padded, it is refused or the question says it within what is shown.
     for pad in agent::MAX_QUESTION.saturating_sub(400)..agent::MAX_QUESTION {
@@ -932,11 +933,27 @@ fn a_question_about_adding_a_theme_says_what_it_replaces() {
         padded["pad"] = json!("x".repeat(pad));
         let (now, _rx) = agent(&mut a, "ui.importTheme", padded);
         if let Some(q) = a.asking.pop_front() {
-            assert!(q.what.contains("replaces the owner's theme") && q.what.chars().count() <= agent::MAX_QUESTION, "{pad}");
+            assert!(crate::agent_gate::replaces(&q).is_some() && q.what.chars().count() <= agent::MAX_QUESTION, "{pad}");
         } else {
             assert_eq!(now.unwrap()["ok"], false, "{pad}");
         }
     }
+}
+
+/// The line about the theme replaced is in the owner's language, and drawn whole.
+#[test]
+fn what_a_theme_replaces_is_said_in_the_owners_language() {
+    let _language = crate::i18n::RestoreLanguage::hold();
+    let theme = json!({"theme": {"mailcraftTheme": 1, "name": "Dusk", "base": "dark", "colors": {"accent": "#88CCAA"}}});
+    let mut h = crate::people_view::testing::window("view.mail");
+    h.state_mut().execute("ui.language", json!({"language": "de"})).unwrap();
+    h.state_mut().execute("ui.importTheme", theme.clone()).unwrap();
+    let (now, _rx) = agent(h.state_mut(), "ui.importTheme", theme);
+    assert!(now.is_none());
+    h.run_steps(3);
+    let line = "Dies ersetzt Ihr Design „Dusk“; das lässt sich nicht rückgängig machen.";
+    let whole = h.output().shapes.iter().any(|s| matches!(&s.shape, egui::Shape::Text(t) if t.galley.text() == line && !t.galley.elided));
+    assert!(whole, "{:?}", crate::agent_gate::replaces(&h.state().asking[0]));
 }
 
 /// A synthetic Exchange message whose server copy is inside the folder being deleted.

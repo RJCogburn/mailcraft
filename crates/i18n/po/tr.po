@@ -25266,6 +25266,12 @@ msgstr "Bu, MailCraft'ın bu tarayıcıda tuttuğu her şeyi kaldırır: postala
 msgid "This removes everything MailCraft keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
 msgstr "Bu işlem, MailCraft'ın bu bilgisayarda tuttuğu her şeyi kaldırır: tüm hesapların postaları, ekleri, kişileri, takvimi ve ayarları, sistem kimlik bilgileri deposunda hatırlanan oturum açma bilgileri, indirilen resimler, açılan ekler ve günlükler."
 
+#. interface
+#: crates/ui-egui/src/agent_gate.rs
+#, fuzzy
+msgid "This replaces your theme “{name}”, which can't be undone."
+msgstr "Bu, “{name}” temanızın yerini alır ve geri alınamaz."
+
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
 #, fuzzy

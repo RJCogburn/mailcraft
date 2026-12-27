@@ -25316,6 +25316,12 @@ msgstr "Se elimină tot ce păstrează MailCraft în acest browser: cutia poșta
 msgid "This removes everything MailCraft keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
 msgstr "Aceasta elimină tot ce păstrează MailCraft pe acest computer: e-mailurile, atașamentele, contactele, calendarul și setările tuturor conturilor, conectările memorate în depozitul de acreditări al sistemului, imaginile descărcate, atașamentele deschise și jurnalele."
 
+#. interface
+#: crates/ui-egui/src/agent_gate.rs
+#, fuzzy
+msgid "This replaces your theme “{name}”, which can't be undone."
+msgstr "Aceasta înlocuiește tema dvs. „{name}” și nu poate fi anulată."
+
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
 #, fuzzy

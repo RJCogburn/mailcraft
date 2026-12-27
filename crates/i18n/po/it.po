@@ -25212,6 +25212,12 @@ msgstr "Questa operazione rimuove tutto ciò che MailCraft conserva in questo br
 msgid "This removes everything MailCraft keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
 msgstr "Questo rimuove tutto ciò che MailCraft conserva su questo computer: posta, allegati, contatti, calendario e impostazioni di ogni account, gli accessi memorizzati nell'archivio credenziali del sistema, le immagini scaricate, gli allegati aperti e i log."
 
+#. interface
+#: crates/ui-egui/src/agent_gate.rs
+#, fuzzy
+msgid "This replaces your theme “{name}”, which can't be undone."
+msgstr "Questa operazione sostituisce il tuo tema “{name}” e non può essere annullata."
+
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
 #, fuzzy

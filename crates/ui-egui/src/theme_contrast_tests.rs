@@ -490,6 +490,10 @@ fn a_title_bar_in_the_accent_is_easy_to_read() {
                 for t in [palette.light, palette.dark] {
                     let on = t.on_title();
                     assert!(t.title_band);
+                    // File, where the theme makes a button of it, is drawn in these two.
+                    if on.file_tab_fill && ratio(on.on_accent, on.accent) < TEXT {
+                        wrong.push(format!("{i} {accent:?} {custom:?} dark {}: File: {:.2}", t.dark, ratio(on.on_accent, on.accent)));
+                    }
                     for (name, bg) in [("bar", on.title_bar), ("hover", on.hover), ("pressed", on.pressed)] {
                         for (ink, color) in [("text", on.text), ("text_dim", on.text_dim), ("icon", on.icon), ("accent_text", on.accent_text)] {
                             if ratio(color, bg) < TEXT {

@@ -25262,6 +25262,12 @@ msgstr "Isto remove tudo o que o MailCraft guarda neste navegador: a caixa de co
 msgid "This removes everything MailCraft keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
 msgstr "Isto remove tudo que o MailCraft guarda neste computador: e-mail de cada conta, anexos, contactos, calendário e definições, entradas lembradas no armazenamento de credenciais, imagens transferidas, anexos abertos e logs."
 
+#. interface
+#: crates/ui-egui/src/agent_gate.rs
+#, fuzzy
+msgid "This replaces your theme “{name}”, which can't be undone."
+msgstr "Isto substitui o seu tema “{name}” e não pode ser desfeito."
+
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
 #, fuzzy
