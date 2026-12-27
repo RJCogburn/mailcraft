@@ -190,6 +190,17 @@ fn queue(
     let Some(shown) = agent::bind::Shown::new(&app.session, id, &params, &what) else {
         return err(format!("`{id}` isn't available to agents: what it acts on can't be shown to the owner"));
     };
+    // (The engine, which describes the command, doesn't have the window's themes.)
+    let what = match crate::themes::reached(app, id, &params) {
+        Some(theme) if id == "ui.importTheme" => {
+            format!("{what}; it replaces the owner's theme \u{201c}{}\u{201d}, which can't be undone", theme.name())
+        }
+        _ => what,
+    };
+    // (The window shows no more than that: what it replaces is never what is cut.)
+    if what.chars().count() > agent::MAX_QUESTION {
+        return err(format!("`{id}` is too large to show the owner in a question: nothing was done"));
+    }
     let counted = match counted(app, id, &params) {
         Ok(counted) => counted,
         Err(why) => return err(why),

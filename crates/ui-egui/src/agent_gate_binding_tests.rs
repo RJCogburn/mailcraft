@@ -783,3 +783,29 @@ fn a_yes_about_a_theme_is_for_the_theme_there_was() {
         (true, vec![second["theme"].clone()])
     );
 }
+
+/// A theme an agent adds in place of one of the owner's: the question says so (#1203).
+#[test]
+fn a_question_about_adding_a_theme_says_what_it_replaces() {
+    let theme = |name: &str| json!({"theme": {"mailcraftTheme": 1, "name": name, "base": "dark", "colors": {"accent": "#88CCAA"}}});
+    let mut a = app();
+    a.execute("ui.importTheme", theme("Dusk")).unwrap();
+    let (_, rx) = agent(&mut a, "ui.importTheme", theme("DUSK"));
+    assert!(a.asking[0].what.contains("replaces the owner's theme \u{201c}Dusk\u{201d}"), "{}", a.asking[0].what);
+    answer(&mut a, true);
+    assert_eq!(rx.try_recv().unwrap()["ok"], true);
+    let (_, _rx) = agent(&mut a, "ui.importTheme", theme("Dawn"));
+    assert!(!a.asking[0].what.contains("replaces"), "{}", a.asking[0].what);
+    answer(&mut a, false);
+    // However the call is padded, it is refused or the question says it within what is shown.
+    for pad in agent::MAX_QUESTION.saturating_sub(400)..agent::MAX_QUESTION {
+        let mut padded = theme("Dusk");
+        padded["pad"] = json!("x".repeat(pad));
+        let (now, _rx) = agent(&mut a, "ui.importTheme", padded);
+        if let Some(q) = a.asking.pop_front() {
+            assert!(q.what.contains("replaces the owner's theme") && q.what.chars().count() <= agent::MAX_QUESTION, "{pad}");
+        } else {
+            assert_eq!(now.unwrap()["ok"], false, "{pad}");
+        }
+    }
+}
