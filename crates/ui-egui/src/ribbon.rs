@@ -3158,10 +3158,13 @@ fn band(app: &mut MailApp, ui: &mut Ui, tab: &Tab, id: egui::Id) {
     // (The sheet keeps the same gap from the window's edge at the left as at the right: 8, in the
     // main window as in a separate one.)
     let margin = egui::Margin { left: 16, right: (16.0 + MODE_W) as i8, top: (edge + sizes.top_gap) as i8, bottom: (edge + sizes.sheet_gap) as i8 };
+    // Where the title bar has a colour of its own, the sheet lies in it: the colour goes on round
+    // the sheet, in the gaps that are there anyway, so nothing moves (#1203).
+    let around = if t.title_band { t.tab_strip } else { t.canvas };
     egui::Panel::top(id)
         .exact_size(height + sizes.top_gap + sizes.sheet_gap)
         .show_separator_line(false)
-        .frame(egui::Frame::NONE.fill(t.canvas).inner_margin(margin))
+        .frame(egui::Frame::NONE.fill(around).inner_margin(margin))
         .show(ui, |ui| {
             let area = ui.max_rect();
             let sheet = Rect::from_min_max(pos2(area.min.x - 8.0, area.min.y - edge), pos2(area.max.x + 8.0 + MODE_W, area.max.y + edge));

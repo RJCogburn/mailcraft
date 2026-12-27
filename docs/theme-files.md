@@ -19,7 +19,7 @@ elsewhere (the ribbon, a script) unticks it. A theme you create or import while 
 side it was made for. **High contrast** still stands before any theme.
 
 No file is needed just to pick a color. Under the themes, **Accent** sets your own, and **Show the
-accent color on the title bar** puts it on the title bar and the row of tabs, in any theme and in
+accent color on the title bar** puts it on the title bar, the row of tabs and round the ribbon, in any theme and in
 place of a theme's `titleBar`. Parchment, Harbour, Forest, Desert and Ocean have an accent of their
 own; **Use my accent color instead of the theme's** shows yours there too. Both choices are the
 window's: they aren't part of a theme, and an exported theme doesn't carry them.
@@ -47,7 +47,7 @@ window's: they aren't part of a theme, and an exported theme doesn't carry them.
 | Color | Where it shows |
 |---|---|
 | `window` | the module bar, the status bar and between the panes |
-| `titleBar` | the title bar and the row of tabs; the words on them are black or white, whichever reads |
+| `titleBar` | the title bar, the row of tabs and the edge round the ribbon; the words on them are black or white, whichever reads |
 | `panel` | the folder pane. Without it, `window` is used |
 | `surface` | the message list, the reading pane and the calendar |
 | `ribbon` | the ribbon and the menus. Without it, `surface` is used |

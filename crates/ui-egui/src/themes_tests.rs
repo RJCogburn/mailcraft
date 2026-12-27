@@ -323,3 +323,39 @@ fn the_accent_switches_are_saved_and_junk_changes_nothing() {
     let bad: UiState = serde_json::from_value(json!({"theme": "dark", "accentTitleBar": 7, "ownAccent": "x"})).unwrap();
     assert_eq!((bad.theme, bad.accent_title_bar, bad.own_accent), (Appearance::Dark, false, false));
 }
+
+/// A coloured title bar goes on round the ribbon, so that the two are one piece, and nothing moves
+/// for it; a plain one leaves the ribbon on the window's own colour.
+#[test]
+fn a_coloured_title_bar_goes_round_the_ribbon() {
+    // The ribbon's sheet, and the colour of what it lies on.
+    fn ribbon(h: &crate::people_view::testing::Window) -> (egui::Rect, egui::Color32) {
+        let sheet = h.state().hit.rect("ribbonBand", 0).unwrap();
+        let mut under = h.output().shapes.iter().filter_map(|s| match &s.shape {
+            egui::Shape::Rect(r) if r.fill.a() == 255 && r.rect != sheet && r.rect.contains_rect(sheet) => Some(r.fill),
+            _ => None,
+        });
+        (sheet, under.next_back().unwrap())
+    }
+    let mut h = crate::people_view::testing::window("view.mail");
+    for ribbon_mode in ["classic", "simplified"] {
+        h.state_mut().execute("ui.ribbonMode", json!({"value": ribbon_mode})).unwrap();
+        for value in ["light", "dark", "classicLight"] {
+            h.state_mut().execute("ui.accentTitleBar", json!({"on": false})).unwrap();
+            h.state_mut().execute("ui.theme", json!({"value": value})).unwrap();
+            h.run_steps(3);
+            let (plain, on) = (Tokens::get(&h.ctx), ribbon(&h));
+            assert_eq!(on.1, plain.canvas, "{value} {ribbon_mode}");
+            h.state_mut().execute("ui.accentTitleBar", json!({"on": true})).unwrap();
+            h.run_steps(3);
+            let coloured = Tokens::get(&h.ctx);
+            assert_ne!(coloured.title_bar, coloured.canvas);
+            assert_eq!(ribbon(&h), (on.0, coloured.title_bar), "{value} {ribbon_mode}");
+        }
+        // High contrast keeps both plain.
+        h.state_mut().execute("ui.highContrast", json!({"on": true})).unwrap();
+        h.run_steps(3);
+        assert_eq!(ribbon(&h).1, Tokens::get(&h.ctx).canvas, "{ribbon_mode}");
+        h.state_mut().execute("ui.highContrast", json!({"on": false})).unwrap();
+    }
+}
