@@ -195,6 +195,8 @@ impl Tokens {
         let fill = self.title_bar;
         let ink = black_or_white_on(fill);
         let on = Tokens { text: ink, on_accent: ink, ..*self }.on_band(fill);
-        Tokens { text_disabled: fg_for(fill.lerp_to_gamma(ink, 0.6), &[fill], GRAPHIC), ..on }
+        // On a bar in the accent File needs no accent of its own to stand out: it is a tab as the
+        // others are (as a button it would be the ink on the ink).
+        Tokens { text_disabled: fg_for(fill.lerp_to_gamma(ink, 0.6), &[fill], GRAPHIC), file_tab_fill: false, ..on }
     }
 }

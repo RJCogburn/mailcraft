@@ -190,17 +190,6 @@ fn queue(
     let Some(shown) = agent::bind::Shown::new(&app.session, id, &params, &what) else {
         return err(format!("`{id}` isn't available to agents: what it acts on can't be shown to the owner"));
     };
-    // (The engine, which describes the command, doesn't have the window's themes.)
-    let what = match crate::themes::reached(app, id, &params) {
-        Some(theme) if id == "ui.importTheme" => {
-            format!("{what}; it replaces the owner's theme \u{201c}{}\u{201d}, which can't be undone", theme.name())
-        }
-        _ => what,
-    };
-    // (The window shows no more than that: what it replaces is never what is cut.)
-    if what.chars().count() > agent::MAX_QUESTION {
-        return err(format!("`{id}` is too large to show the owner in a question: nothing was done"));
-    }
     let counted = match counted(app, id, &params) {
         Ok(counted) => counted,
         Err(why) => return err(why),
@@ -561,6 +550,14 @@ pub fn keys(app: &mut MailApp, ctx: &egui::Context) {
     }
 }
 
+/// What the question adds about the owner's theme that a new one would take the place of (#1203).
+/// A line of its own, in the owner's language, and so never cut with a long description. (The
+/// engine, which describes the command, doesn't have the window's themes.)
+pub(crate) fn replaces(a: &Asking) -> Option<String> {
+    let theme = a.theme.as_ref().filter(|_| a.id == "ui.importTheme")?;
+    Some(crate::i18n::fmt(tl!("This replaces your theme “{name}”, which can't be undone."), &[("name", theme.name())]))
+}
+
 /// The question over the window, when there is one. Enter and Escape say no ([`keys`]).
 pub fn show(app: &mut MailApp, ctx: &egui::Context) {
     expire(app, crate::now_ms());
@@ -570,6 +567,7 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
     let t = Tokens::get(ctx);
     let what: String = a.what.chars().filter(|c| !c.is_control()).take(agent::MAX_QUESTION).collect();
     let text = crate::i18n::fmt(tl!("An agent wants to {what}."), &[("what", what.trim())]);
+    let replaces = replaces(a);
     let (yes_label, no_label) = verbs(a.class, &a.id);
     // A send warned about (#509): each reason, and Send Anyway, or Move to Bcc for the outsiders.
     let warned = crate::send_warnings::lines(&a.warnings);
@@ -584,6 +582,9 @@ pub fn show(app: &mut MailApp, ctx: &egui::Context) {
         ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
         ui.label(egui::RichText::new(tl!("An Agent Is Asking")).font(semibold(14.0)).color(t.text));
         ui.label(egui::RichText::new(text).color(t.text));
+        if let Some(replaces) = replaces {
+            ui.label(egui::RichText::new(replaces).font(semibold(13.0)).color(t.text));
+        }
         if !warned.is_empty() {
             ui.label(egui::RichText::new(tl!("Check the recipients before this message goes:")).font(semibold(13.0)).color(t.text));
             for line in &warned {

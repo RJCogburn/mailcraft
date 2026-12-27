@@ -25135,6 +25135,12 @@ msgstr "ეს წაშლის ყველაფერს, რასაც M
 msgid "This removes everything MailCraft keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
 msgstr "ეს შლის ყველაფერს, რასაც MailCraft ამ კომპიუტერზე ინახავს: ყველა ანგარიშის ფოსტას, დანართებს, კონტაქტებს, კალენდარს და პარამეტრებს, სისტემის ავტორიზაციის მონაცემების საცავში დამახსოვრებულ შესვლებს, ჩამოტვირთულ სურათებს, გახსნილ დანართებს და ჟურნალებს."
 
+#. interface
+#: crates/ui-egui/src/agent_gate.rs
+#, fuzzy
+msgid "This replaces your theme “{name}”, which can't be undone."
+msgstr "ეს ჩაანაცვლებს თქვენს თემას „{name}“, და ამის გაუქმება შეუძლებელია."
+
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
 #, fuzzy

@@ -25254,6 +25254,12 @@ msgstr "To odstrani vse, kar MailCraft hrani v tem brskalniku: poštni predal s 
 msgid "This removes everything MailCraft keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
 msgstr "To odstrani vse, kar MailCraft hrani v tem računalniku: pošto vsakega računa, priloge, stike, koledar in nastavitve, prijave, shranjene v shrambi poverilnic sistema, prenesene slike, odprte priloge in dnevnike."
 
+#. interface
+#: crates/ui-egui/src/agent_gate.rs
+#, fuzzy
+msgid "This replaces your theme “{name}”, which can't be undone."
+msgstr "To zamenja vašo temo »{name}« in tega ni mogoče razveljaviti."
+
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
 #, fuzzy
