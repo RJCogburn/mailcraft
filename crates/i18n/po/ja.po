@@ -6684,6 +6684,12 @@ msgid "Edit task"
 msgstr "タスクの編集"
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Edit the original message in replies and forwards as part of my text"
+msgstr "返信と転送で元のメッセージを自分の本文の一部として編集する"
+
+#. interface
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
 msgid "Edit this rule"
@@ -7379,6 +7385,12 @@ msgid "Files from a change of the mailbox's encryption are still beside it: see 
 msgstr "暗号化の変更で作られたファイルがまだメールボックスの隣にあります。ファイル › 情報をご覧ください。"
 
 #. interface
+#: crates/ui-egui/src/attached_files.rs
+#, fuzzy
+msgid "Files in This Message"
+msgstr "このメッセージ内のファイル"
+
+#. interface
 #: crates/ui-egui/src/reading.rs
 #, fuzzy
 msgid "Files in an Encrypted message can't be opened or saved yet"
@@ -7629,7 +7641,7 @@ msgid "Folded"
 msgstr "折りたたまれています"
 
 #. interface, name, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar_opened.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/imported_dupes.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/unsubscribe.rs crates/model/src/mailbox.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/mail_view/columns.rs crates/ui-egui/src/menubar.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar_opened.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/imported_dupes.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/unsubscribe.rs crates/model/src/mailbox.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/mail_view/columns.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/tasks_view.rs
 #, fuzzy
 msgid "Folder"
 msgstr "フォルダー"
@@ -8007,7 +8019,7 @@ msgid "Friday"
 msgstr "金曜日"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MessageHeader.kt crates/engine/src/session.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/compose.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/mail_view/columns.rs crates/ui-egui/src/meeting_dialogs/share.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MessageHeader.kt crates/engine/src/session.rs crates/ui-egui/src/advanced_search.rs crates/ui-egui/src/compose.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/mail_view/columns.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/tasks_view.rs
 #, fuzzy
 msgid "From"
 msgstr "差出人"
@@ -10146,6 +10158,12 @@ msgid "Keep Rule on Server"
 msgstr "ルールをサーバーに保持"
 
 #. interface
+#: crates/ui-egui/src/compose.rs
+#, fuzzy
+msgid "Keep Style"
+msgstr "スタイルを保持"
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
 msgid "Keep Waiting"
@@ -10696,6 +10714,12 @@ msgstr "タスクの一覧表示"
 #, fuzzy
 msgid "List Themes"
 msgstr "テーマの一覧"
+
+#. command label
+#: crates/engine/src/cmd/todo.rs
+#, fuzzy
+msgid "List To-Do Items"
+msgstr "To Do 項目を一覧表示"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Tasks.kt
@@ -14760,7 +14784,7 @@ msgid "Only you choose how this account signs, in the window"
 msgstr "このアカウントの署名方法は、ウィンドウ内でご自身だけが選択できます"
 
 #. android, interface, ribbon
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingScreen.kt crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/compose.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/mailbox_encryption.rs crates/ui-egui/src/reading.rs crates/ui-egui/src/reading/encrypted.rs crates/ui-egui/src/reading/select.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AttachmentsView.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingScreen.kt crates/ui-egui/src/attached_files.rs crates/ui-egui/src/attachment_open.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/compose.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/mailbox_encryption.rs crates/ui-egui/src/reading.rs crates/ui-egui/src/reading/encrypted.rs crates/ui-egui/src/reading/select.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/tasks_view.rs
 #, fuzzy
 msgid "Open"
 msgstr "開く"
@@ -14896,7 +14920,7 @@ msgid "Open Shared Calendar…"
 msgstr "共有予定表を開く…"
 
 #. interface
-#: crates/ui-egui/src/reading.rs crates/ui-egui/src/reading/select.rs
+#: crates/ui-egui/src/attached_files.rs crates/ui-egui/src/reading.rs crates/ui-egui/src/reading/select.rs
 #, fuzzy
 msgid "Open With…"
 msgstr "プログラムから開く…"
@@ -15595,6 +15619,18 @@ msgstr "署名の HTML を貼り付けるか入力"
 #, fuzzy
 msgid "Paste takes no parameters: it puts what was copied or cut where a time is picked"
 msgstr "貼り付けにパラメーターは不要です: コピーまたは切り取ったものを、日時を選んだ場所に置きます"
+
+#. command label
+#: crates/engine/src/cmd/format.rs
+#, fuzzy
+msgid "Pasted Look"
+msgstr "貼り付けた書式"
+
+#. interface
+#: crates/ui-egui/src/compose.rs
+#, fuzzy
+msgid "Pasted text has a look of its own."
+msgstr "貼り付けたテキストには独自の書式があります。"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -16784,6 +16820,12 @@ msgid "Remove Sign-ins"
 msgstr "サインインを削除"
 
 #. interface
+#: crates/ui-egui/src/compose.rs
+#, fuzzy
+msgid "Remove Style"
+msgstr "スタイルを削除"
+
+#. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
 #, fuzzy
 msgid "Remove Them"
@@ -17661,6 +17703,12 @@ msgstr "すべての添付ファイルの保存"
 msgid "Save All Attachments…"
 msgstr "すべての添付ファイルの保存…"
 
+#. interface
+#: crates/ui-egui/src/attached_files.rs
+#, fuzzy
+msgid "Save All Files in This Message…"
+msgstr "このメッセージ内のすべてのファイルの保存…"
+
 #. ribbon, ribbon location
 #: crates/engine/src/cmd/file.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -17668,7 +17716,7 @@ msgid "Save As"
 msgstr "名前を付けて保存"
 
 #. interface
-#: crates/ui-egui/src/opened_message.rs crates/ui-egui/src/reading.rs
+#: crates/ui-egui/src/attached_files.rs crates/ui-egui/src/opened_message.rs crates/ui-egui/src/reading.rs
 #, fuzzy
 msgid "Save As…"
 msgstr "名前を付けて保存…"
@@ -18217,6 +18265,12 @@ msgstr "タスクを選択"
 #, fuzzy
 msgid "Select Text"
 msgstr "テキストを選択"
+
+#. command label
+#: crates/engine/src/cmd/todo.rs
+#, fuzzy
+msgid "Select To-Do Item"
+msgstr "To Do 項目を選択"
 
 #. interface
 #: crates/ui-egui/src/people_view.rs
@@ -21436,6 +21490,12 @@ msgid "The approval didn't go through."
 msgstr "承認が完了しませんでした。"
 
 #. interface
+#: crates/ui-egui/src/attached_files.rs
+#, fuzzy
+msgid "The attached message has no files"
+msgstr "添付されたメッセージにファイルはありません"
+
+#. interface
 #: crates/ui-egui/src/attachment_preview.rs
 #, fuzzy
 msgid "The attachment preview could not be opened."
@@ -22515,7 +22575,7 @@ msgid "The message for your administrator could not be made."
 msgstr "管理者向けのメッセージを作成できませんでした。"
 
 #. interface, what a command says
-#: crates/engine/src/cmd/save_all.rs crates/ui-egui/src/files.rs
+#: crates/engine/src/cmd/save_all.rs crates/ui-egui/src/attached_files.rs crates/ui-egui/src/files.rs
 #, fuzzy
 msgid "The message has more parts than MailCraft reads: some files may be missing."
 msgstr "このメッセージには MailCraft が読み込む数より多くの部分があります。一部のファイルが含まれていない可能性があります。"
@@ -27972,6 +28032,12 @@ msgid "a picture is at most {mb} MB"
 msgstr "画像は最大 {mb} MB までです"
 
 #. what a command says
+#: crates/engine/src/cmd/quote_edit.rs
+#, fuzzy
+msgid "a picture of the original would be left out"
+msgstr "元のメッセージの画像が除外されます"
+
+#. what a command says
 #: crates/engine/src/cmd/react.rs
 #, fuzzy
 msgid "a reaction can't be sent to a draft or to mail you wrote"
@@ -28303,6 +28369,12 @@ msgstr "{date} に到着"
 #, fuzzy
 msgid "at most 200 messages can be forwarded together"
 msgstr "一緒に転送できるメッセージは最大 200 通です"
+
+#. what a command says
+#: crates/engine/src/cmd/attached.rs
+#, fuzzy
+msgid "attachment {index} isn't an attached message"
+msgstr "{index} 番目の添付ファイルは添付メッセージではありません"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -29375,7 +29447,7 @@ msgid "no message is being written"
 msgstr "作成中のメッセージはありません"
 
 #. what a command says
-#: crates/engine/src/cmd/attach_item.rs crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/check_again.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/graph_send.rs crates/engine/src/cmd/item_from_message.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/mail_source.rs crates/engine/src/cmd/mod.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/save_all.rs crates/engine/src/cmd/save_picture.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/tasks.rs crates/engine/src/print.rs crates/engine/src/session.rs
+#: crates/engine/src/cmd/attach_item.rs crates/engine/src/cmd/attached.rs crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/check_again.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/graph_send.rs crates/engine/src/cmd/item_from_message.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/mail_source.rs crates/engine/src/cmd/mod.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/react.rs crates/engine/src/cmd/rules.rs crates/engine/src/cmd/save_all.rs crates/engine/src/cmd/save_picture.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/tasks.rs crates/engine/src/cmd/todo.rs crates/engine/src/print.rs crates/engine/src/session.rs
 #, fuzzy
 msgid "no message with id {id}"
 msgstr "ID {id}のメッセージはありません"
@@ -29595,6 +29667,12 @@ msgstr "元に戻す操作はありません"
 #, fuzzy
 msgid "nothing to undo in the message"
 msgstr "メッセージ内に元に戻す操作はありません"
+
+#. why a command can't run
+#: crates/engine/src/cmd/format.rs
+#, fuzzy
+msgid "nothing was pasted with a look of its own"
+msgstr "独自の書式を持つものは貼り付けられていません"
 
 #. interface
 #: crates/ui-egui/src/reminders.rs
@@ -30337,6 +30415,24 @@ msgid "the app's own code failed"
 msgstr "アプリ自体のコードでエラーが発生しました"
 
 #. what a command says
+#: crates/engine/src/cmd/attached.rs crates/engine/src/cmd/save_all.rs
+#, fuzzy
+msgid "the attached message has no file {inner}"
+msgstr "添付メッセージに {inner} 番目のファイルがありません"
+
+#. what a command says
+#: crates/engine/src/cmd/save_all.rs
+#, fuzzy
+msgid "the attached message has no files to save"
+msgstr "添付メッセージに保存できるファイルがありません"
+
+#. what a command says
+#: crates/engine/src/cmd/attached.rs
+#, fuzzy
+msgid "the attached message is larger than {mb} MB"
+msgstr "添付メッセージが {mb} MB を超えています"
+
+#. what a command says
 #: crates/mobile/src/attachments.rs
 #, fuzzy
 msgid "the attachment could not be read"
@@ -30913,7 +31009,7 @@ msgid "the message has no HTML signature"
 msgstr "メッセージに HTML 形式の署名がありません"
 
 #. what a command says
-#: crates/engine/src/cmd/compose.rs crates/engine/src/cmd/mail.rs crates/engine/src/session.rs
+#: crates/engine/src/cmd/attached.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/mail.rs crates/engine/src/session.rs
 #, fuzzy
 msgid "the message has no attachment {index}"
 msgstr "メッセージに{index} 番目の添付ファイルがありません"
@@ -30942,8 +31038,8 @@ msgstr "メッセージにそのような画像はありません"
 msgid "the message has too many recipients"
 msgstr "メッセージの受信者が多すぎます"
 
-#. why a command can't run
-#: crates/engine/src/cmd/format.rs crates/engine/src/cmd/picture.rs
+#. what a command says, why a command can't run
+#: crates/engine/src/cmd/format.rs crates/engine/src/cmd/picture.rs crates/engine/src/cmd/quote_edit.rs
 #, fuzzy
 msgid "the message is plain text; switch it to HTML first"
 msgstr "メッセージはテキスト形式です。先に HTML 形式に切り替えてください"
@@ -30959,6 +31055,12 @@ msgstr "メッセージは暗号化されていません"
 #, fuzzy
 msgid "the message waits to be downloaded again from its server; an attachment can be removed once it has come"
 msgstr "メッセージはサーバーからの再ダウンロードを待っています。届いた後で添付ファイルを削除できます"
+
+#. what a command says
+#: crates/engine/src/cmd/quote_edit.rs
+#, fuzzy
+msgid "the message was already edited"
+msgstr "メッセージはすでに編集されています"
 
 #. what a command says
 #: crates/engine/src/cmd/compose.rs

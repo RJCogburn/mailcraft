@@ -527,6 +527,7 @@ fn deleted_items_emptied_as_shown_takes_everything_in_it() {
 
 #[test]
 fn folder_delete_questions_match_the_move_and_permanent_delete() {
+    let _language = crate::i18n::RestoreLanguage::hold();
     let mut a = app();
     let i = ids(&a);
     let folder = a.execute("folder.new", json!({"name": "Old", "parent": i.inbox})).unwrap()["id"].as_u64().unwrap();
@@ -916,8 +917,10 @@ fn a_yes_about_a_theme_is_for_the_theme_there_was() {
 /// A theme an agent adds in place of one of the owner's: the question says so (#1203).
 #[test]
 fn a_question_about_adding_a_theme_says_what_it_replaces() {
+    let _language = crate::i18n::RestoreLanguage::hold();
     let theme = |name: &str| json!({"theme": {"mailcraftTheme": 1, "name": name, "base": "dark", "colors": {"accent": "#88CCAA"}}});
     let mut a = app();
+    a.execute("ui.language", json!({"language": "en"})).unwrap();
     a.execute("ui.importTheme", theme("Dusk")).unwrap();
     let (_, rx) = agent(&mut a, "ui.importTheme", theme("DUSK"));
     let said = crate::agent_gate::replaces(&a.asking[0]).unwrap();
