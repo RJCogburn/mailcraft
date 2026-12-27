@@ -11658,6 +11658,12 @@ msgstr "Megjelöltek felül"
 msgid "Match case"
 msgstr "Match-ügy"
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Match the window frame to the system's light or dark setting"
+msgstr "Az ablakkeret igazítása a rendszer világos vagy sötét beállításához"
+
 #. date and time
 #: crates/i18n/src/date.rs
 #, fuzzy
@@ -22039,6 +22045,12 @@ msgid "The forward of several messages that was waiting was called off: another 
 msgstr "A várakozással teli több üzenet továbbvitelét lefújták: egy másik letöltés vette át a helyét."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "The frame round MailCraft's windows, whichever theme is used inside. Some desktops always draw it their own way."
+msgstr "A MailCraft ablakainak kerete, bármilyen témát használ is belül. Egyes asztali környezetek mindig a saját módjukon rajzolják."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "The full report is in:"
@@ -26693,6 +26705,11 @@ msgstr "Szélesség"
 #, fuzzy
 msgid "Window"
 msgstr "Ablak"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Window Frame Follows the System"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs

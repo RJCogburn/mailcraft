@@ -1097,6 +1097,17 @@ fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     {
         let _ = app.run("ui.accentTitleBar", json!({"on": bar}));
     }
+    // (A page in the browser has no frame of its own.)
+    if !cfg!(target_arch = "wasm32") {
+        let mut frame = app.ui.system_frame;
+        if ui
+            .checkbox(&mut frame, tl!("Match the window frame to the system's light or dark setting"))
+            .on_hover_text(tl!("The frame round MailCraft's windows, whichever theme is used inside. Some desktops always draw it their own way."))
+            .changed()
+        {
+            let _ = app.run("ui.systemFrame", json!({"on": frame}));
+        }
+    }
     let mut light = app.ui.light_messages;
     if ui
         .checkbox(&mut light, tl!("Show messages on a light background in the dark theme"))

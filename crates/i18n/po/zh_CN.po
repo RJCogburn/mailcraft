@@ -11650,6 +11650,12 @@ msgstr "已标记的在上"
 msgid "Match case"
 msgstr "区分大小写"
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Match the window frame to the system's light or dark setting"
+msgstr "使窗口边框与系统的浅色或深色设置一致"
+
 #. date and time
 #: crates/i18n/src/date.rs
 #, fuzzy
@@ -22022,6 +22028,12 @@ msgid "The forward of several messages that was waiting was called off: another 
 msgstr "等待中的多封邮件转发操作已取消：另一个下载任务取代了它。"
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "The frame round MailCraft's windows, whichever theme is used inside. Some desktops always draw it their own way."
+msgstr "MailCraft 窗口周围的边框，与内部使用的主题无关。某些桌面始终以自己的方式绘制边框。"
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "The full report is in:"
@@ -26656,6 +26668,11 @@ msgstr "宽度"
 #, fuzzy
 msgid "Window"
 msgstr "窗口"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Window Frame Follows the System"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs

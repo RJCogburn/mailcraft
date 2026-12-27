@@ -11699,6 +11699,12 @@ msgstr "Označené nahoře"
 msgid "Match case"
 msgstr "Rozlišovat velká a malá písmena"
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Match the window frame to the system's light or dark setting"
+msgstr "Přizpůsobit rám okna světlému nebo tmavému nastavení systému"
+
 #. date and time
 #: crates/i18n/src/date.rs
 #, fuzzy
@@ -22109,6 +22115,12 @@ msgid "The forward of several messages that was waiting was called off: another 
 msgstr "Čekající přeposlání více zpráv bylo zrušeno: jeho místo zaujalo jiné stahování."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "The frame round MailCraft's windows, whichever theme is used inside. Some desktops always draw it their own way."
+msgstr "Rám kolem oken MailCraftu bez ohledu na motiv uvnitř. Některá prostředí jej vždy vykreslují po svém."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "The full report is in:"
@@ -26791,6 +26803,11 @@ msgstr "Šířka"
 #, fuzzy
 msgid "Window"
 msgstr "Okno"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Window Frame Follows the System"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs

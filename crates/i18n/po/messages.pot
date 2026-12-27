@@ -9694,6 +9694,11 @@ msgstr ""
 msgid "Match case"
 msgstr ""
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Match the window frame to the system's light or dark setting"
+msgstr ""
+
 #. date and time
 #: crates/i18n/src/date.rs
 msgid "May"
@@ -18308,6 +18313,11 @@ msgid "The forward of several messages that was waiting was called off: another 
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "The frame round MailCraft's windows, whichever theme is used inside. Some desktops always draw it their own way."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 msgid "The full report is in:"
 msgstr ""
@@ -22182,6 +22192,11 @@ msgstr ""
 #. interface, ribbon, ribbon location
 #: crates/engine/src/cmd/view.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/themes/creator.rs
 msgid "Window"
+msgstr ""
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Window Frame Follows the System"
 msgstr ""
 
 #. interface

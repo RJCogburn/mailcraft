@@ -11697,6 +11697,12 @@ msgstr "Marcate sus"
 msgid "Match case"
 msgstr "Potrivire litere mari și mici"
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Match the window frame to the system's light or dark setting"
+msgstr "Potrivește cadrul ferestrei cu setarea luminoasă sau întunecată a sistemului"
+
 #. date and time
 #: crates/i18n/src/date.rs
 #, fuzzy
@@ -22107,6 +22113,12 @@ msgid "The forward of several messages that was waiting was called off: another 
 msgstr "Redirecționarea mai multor mesaje care aștepta a fost anulată: altă descărcare i-a luat locul."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "The frame round MailCraft's windows, whichever theme is used inside. Some desktops always draw it their own way."
+msgstr "Cadrul din jurul ferestrelor MailCraft, indiferent de tema din interior. Unele medii desktop îl desenează mereu în felul lor."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "The full report is in:"
@@ -26787,6 +26799,11 @@ msgstr "Lățime"
 #, fuzzy
 msgid "Window"
 msgstr "Fereastră"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Window Frame Follows the System"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs

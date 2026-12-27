@@ -11676,6 +11676,12 @@ msgstr "Sinalizados no topo"
 msgid "Match case"
 msgstr "Diferenciar maiúsculas de minúsculas"
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Match the window frame to the system's light or dark setting"
+msgstr "Ajustar a moldura da janela à configuração clara ou escura do sistema"
+
 #. date and time
 #: crates/i18n/src/date.rs
 #, fuzzy
@@ -22072,6 +22078,12 @@ msgid "The forward of several messages that was waiting was called off: another 
 msgstr "O encaminhamento de várias mensagens que esperava foi cancelado: outro download tomou o lugar."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "The frame round MailCraft's windows, whichever theme is used inside. Some desktops always draw it their own way."
+msgstr "A moldura das janelas do MailCraft, seja qual for o tema usado dentro. Alguns ambientes sempre a desenham à sua maneira."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "The full report is in:"
@@ -26727,6 +26739,11 @@ msgstr "Largura"
 #, fuzzy
 msgid "Window"
 msgstr "Janela"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Window Frame Follows the System"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs

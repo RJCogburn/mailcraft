@@ -11677,6 +11677,12 @@ msgstr "מסומנים למעלה"
 msgid "Match case"
 msgstr "התאמת רישיות"
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Match the window frame to the system's light or dark setting"
+msgstr "התאמת מסגרת החלון להגדרה הבהירה או הכהה של המערכת"
+
 #. date and time
 #: crates/i18n/src/date.rs
 #, fuzzy
@@ -22073,6 +22079,12 @@ msgid "The forward of several messages that was waiting was called off: another 
 msgstr "העברת מספר הודעות שהמתינה בוטלה: הורדה אחרת תפסה את מקומה."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "The frame round MailCraft's windows, whichever theme is used inside. Some desktops always draw it their own way."
+msgstr "המסגרת סביב החלונות של MailCraft, בכל ערכת נושא שבפנים. יש סביבות שולחן עבודה שתמיד מציירות אותה בדרכן."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "The full report is in:"
@@ -26731,6 +26743,11 @@ msgstr "רוחב"
 #, fuzzy
 msgid "Window"
 msgstr "חלון"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Window Frame Follows the System"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs

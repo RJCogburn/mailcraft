@@ -470,6 +470,9 @@ mod week_start_tests;
 pub mod widgets;
 #[cfg(test)]
 mod window_alt_tests;
+mod window_frame;
+#[cfg(test)]
+mod window_frame_tests;
 pub mod window_geometry;
 pub mod window_places;
 pub mod windows;
@@ -1378,6 +1381,9 @@ pub struct UiState {
     /// The owner's accent also in a theme that has one of its own (#1203).
     #[serde(deserialize_with = "theme::lenient_bool")]
     pub own_accent: bool,
+    /// The windows' frames light or dark as the system is, not as MailCraft is ([`window_frame`]).
+    #[serde(deserialize_with = "theme::lenient_bool")]
+    pub system_frame: bool,
     /// The greys of the dark theme: neutral (the default) or tinted blue (#1384).
     pub dark_style: theme::DarkStyle,
     /// What the window shows when MailCraft starts: Mail (the default), or the module that was
@@ -1588,6 +1594,7 @@ impl Default for UiState {
             custom_accent: None,
             accent_title_bar: false,
             own_accent: false,
+            system_frame: false,
             theme_file: String::new(),
             themes: Vec::new(),
             dark_style: theme::DarkStyle::default(),
@@ -1793,6 +1800,12 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "Use My Accent Color in Every Theme",
         "File › Options",
         r#"{"on": true|false} — the accent of `ui.accent` also in a theme that has an accent of its own"#,
+    ),
+    (
+        "ui.systemFrame",
+        "Window Frame Follows the System",
+        "File › Options",
+        r#"{"on": true|false} — the frame round the windows light or dark as the system is, not as MailCraft's theme is"#,
     ),
     ("ui.darkStyle", "Dark Theme Style", "File › Options", r#"{"value": "neutral"|"blue"}"#),
     (
@@ -4249,9 +4262,13 @@ impl MailApp {
                     },
                 }
             }
-            "ui.accentTitleBar" | "ui.ownAccent" => match p.get("on").and_then(Value::as_bool) {
+            "ui.accentTitleBar" | "ui.ownAccent" | "ui.systemFrame" => match p.get("on").and_then(Value::as_bool) {
                 Some(on) => {
-                    let kept = if id == "ui.ownAccent" { &mut self.ui.own_accent } else { &mut self.ui.accent_title_bar };
+                    let kept = match id {
+                        "ui.ownAccent" => &mut self.ui.own_accent,
+                        "ui.systemFrame" => &mut self.ui.system_frame,
+                        _ => &mut self.ui.accent_title_bar,
+                    };
                     *kept = on;
                     Ok(json!({"on": on}))
                 }
@@ -7308,11 +7325,14 @@ impl MailApp {
             if !cfg!(target_arch = "wasm32") {
                 ctx.options_mut(|o| o.input_options.line_scroll_speed = 56.0);
             }
+            window_frame::install(ctx);
             self.styled = true;
         }
         // Settled from the main window's input, so every window has the same theme.
         let choice = themes::choice(&self.ui);
-        let preference = choice.preference(theme::main_system_theme(ctx));
+        let system = theme::main_system_theme(ctx);
+        let preference = choice.preference(system);
+        window_frame::follow(ctx, self.ui.system_frame, preference, system);
         if self.applied_theme != Some((preference, choice)) {
             theme::apply(ctx, preference, &choice);
             self.applied_theme = Some((preference, choice));

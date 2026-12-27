@@ -11677,6 +11677,12 @@ msgstr "მონიშნულები ზემოთ"
 msgid "Match case"
 msgstr "რეგისტრის გათვალისწინება"
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Match the window frame to the system's light or dark setting"
+msgstr "ფანჯრის ჩარჩოს მორგება სისტემის ღია ან მუქ პარამეტრზე"
+
 #. date and time
 #: crates/i18n/src/date.rs
 #, fuzzy
@@ -22072,6 +22078,12 @@ msgid "The forward of several messages that was waiting was called off: another 
 msgstr "რამდენიმე წერილის მოლოდინში მყოფი გადაგზავნა გაუქმდა: მისი ადგილი სხვა ჩამოტვირთვამ დაიკავა."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "The frame round MailCraft's windows, whichever theme is used inside. Some desktops always draw it their own way."
+msgstr "MailCraft-ის ფანჯრების ჩარჩო, მიუხედავად შიგნით გამოყენებული თემისა. ზოგი სამუშაო გარემო მას ყოველთვის თავისებურად ხატავს."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "The full report is in:"
@@ -26729,6 +26741,11 @@ msgstr "სიგანე"
 #, fuzzy
 msgid "Window"
 msgstr "ფანჯარა"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Window Frame Follows the System"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs

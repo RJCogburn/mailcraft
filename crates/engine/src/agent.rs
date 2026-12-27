@@ -499,6 +499,7 @@ const SAFE: &[&str] = &[
     "ui.accent",
     "ui.accentTitleBar",
     "ui.ownAccent",
+    "ui.systemFrame",
     // Which themes there are and which is shown. Adding one or removing the owner's asks first (#1203).
     "ui.themes",
     "ui.useTheme",

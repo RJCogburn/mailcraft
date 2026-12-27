@@ -11337,6 +11337,12 @@ msgstr "Gemarkeerd bovenaan"
 msgid "Match case"
 msgstr "Identieke hoofdletters/kleine letters"
 
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Match the window frame to the system's light or dark setting"
+msgstr "Vensterrand aanpassen aan de lichte of donkere instelling van het systeem"
+
 #. date and time
 #: crates/i18n/src/date.rs
 #, fuzzy
@@ -21478,6 +21484,12 @@ msgid "The forward of several messages that was waiting was called off: another 
 msgstr "Het doorsturen van meerdere berichten dat wachtte, is geannuleerd: een andere download heeft de plaats ingenomen."
 
 #. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "The frame round MailCraft's windows, whichever theme is used inside. Some desktops always draw it their own way."
+msgstr "De rand om de vensters van MailCraft, ongeacht het thema binnenin. Sommige bureaubladen tekenen die altijd op hun eigen manier."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "The full report is in:"
@@ -26095,6 +26107,11 @@ msgstr "Breedte"
 #: crates/engine/src/cmd/view.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/themes/creator.rs
 msgid "Window"
 msgstr "Venster"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+msgid "Window Frame Follows the System"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs
