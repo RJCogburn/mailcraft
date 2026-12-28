@@ -310,6 +310,16 @@ pub fn show_message(app: &mut MailApp, ui: &mut Ui, m: &Arc<Message>, place: Pla
                 if !m.draft && ui.button(tl!("Send Again")).clicked() {
                     let _ = app.run("mail.sendAgain", serde_json::json!({"id": id}));
                 }
+                // Held because it couldn't go as it was, before anything of it went (#1686): it
+                // can be taken back to fix the address and sent once, or cancelled.
+                if !m.draft && crate::send_later::recoverable(app, m) {
+                    if ui.button(tl!("Open Draft")).clicked() {
+                        let _ = app.run("mail.editDraft", serde_json::json!({"id": id}));
+                    }
+                    if ui.button(tl!("Cancel Send")).clicked() {
+                        let _ = app.run("mail.cancelSend", serde_json::json!({"id": id}));
+                    }
+                }
             });
         });
     }
@@ -351,7 +361,10 @@ fn keyed_scroll(app: &mut MailApp, ui: &mut Ui, place: Place) {
 
 /// What the reading pane says of a message of which only the headers and a preview are here.
 pub(crate) fn unfetched_said(app: &MailApp, m: &Message) -> &'static str {
-    if app.fetching.fetching(m.id) {
+    if m.never_coming() {
+        // Larger than MailCraft takes (#3129): it isn't coming.
+        tl!("This message is too large to download. Read it in another mail program or on the web.")
+    } else if app.fetching.fetching(m.id) {
         tl!("Downloading the whole message…")
     } else if app.jmap_refused.contains(&m.account)
         || (app.shown_waits_for_sign_in(m.account) && app.session.sign_in_trouble(m.account, false).is_some())

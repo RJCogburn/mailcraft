@@ -180,6 +180,8 @@ mod ews_push_lane_gate_tests;
 #[cfg(test)]
 mod ews_push_lane_tests;
 #[cfg(test)]
+mod ews_run_problems_tests;
+#[cfg(test)]
 mod ews_send_while_reading_tests;
 pub mod ews_setup;
 #[cfg(test)]
@@ -208,6 +210,8 @@ pub mod themes;
 
 #[cfg(test)]
 mod compose_signing_tests;
+#[cfg(test)]
+mod dates_numeric_tests;
 #[cfg(test)]
 mod folders_view_tests;
 /// The fonts of this computer that text is drawn in: what a message asks for and what the
@@ -2705,8 +2709,13 @@ pub struct MailApp {
     /// it couldn't read, a piece refused): an online archive's run is judged by the whole run,
     /// never by its last piece alone (#1834 review).
     ews_run_trouble: bool,
-    /// Whether the Exchange server run under way told the owner of something (#1834 review).
-    ews_run_said: bool,
+    /// What the Exchange server run under way told the owner went wrong, each line once (#1834
+    /// review, #3303).
+    ews_run_said: Vec<String>,
+    /// What a run that was to read only some (it only went up, or read one folder) told the owner
+    /// went wrong, by account: the whole run after it says it again, so that it isn't taken away
+    /// before it could be read (#3303). Kept in memory only.
+    ews_carried: std::collections::HashMap<Id, Vec<String>>,
     /// The Exchange run under way only goes up, or reads the Inbox and the folder on screen because
     /// its server said there is new mail: called off to go up first, it starts again as the same
     /// kind of run, not a whole one (#2594).
@@ -3128,7 +3137,8 @@ impl MailApp {
             sync_refused: false,
             token_retried: Default::default(),
             ews_run_trouble: false,
-            ews_run_said: false,
+            ews_run_said: Vec::new(),
+            ews_carried: std::collections::HashMap::new(),
             ews_run_follows: false,
             ews_run_marks: (false, false),
             ews_run_took: (false, false),
@@ -3993,6 +4003,7 @@ impl MailApp {
             self.jmap_refused.remove(&account);
             self.ews_refused.remove(&account);
             self.ews_unreadable.remove(&account);
+            self.ews_carried.remove(&account);
             self.ews_signed_in.remove(&account);
             self.ews_certificate.remove(&account);
             // Then the one the credential store holds, read just before it is deleted; all are
@@ -7536,13 +7547,14 @@ impl MailApp {
         if self.session.signature_edit.is_none() {
             self.signature_focus_wanted = false;
         }
-        // Kanji in their Japanese shapes when the interface is in Japanese (#1870), from the first
-        // frame and whenever the language changes to or from it.
-        let japanese = self.language() == i18n::Lang::Japanese;
+        // Han characters in the shapes of the interface's language (#1870, #3358: Japanese,
+        // Chinese, Korean; else the system's locale), from the first frame and whenever the
+        // language changes.
+        let region = theme::Cjk::wanted(self.language(), self.services.system_locale.as_deref());
         if self.styled {
-            theme::set_japanese_preferred(ctx, japanese);
+            theme::set_cjk_preferred(ctx, region);
         } else {
-            theme::install_fonts_preferring(ctx, japanese);
+            theme::install_fonts_preferring(ctx, region);
             // Mod with -, = and 0 would also scale the whole window; interface size is in Options.
             ctx.options_mut(|o| o.zoom_with_keyboard = false);
             // On macOS Command+Q goes through the native Quit menu item. On other desktop
@@ -8754,7 +8766,10 @@ fn feedback(id: &str, v: &Value) -> Option<String> {
                     &[("what", &what), ("count", &count)],
                 ));
             }
-            (!parts.is_empty()).then(|| i18n::fmt(tl!("Imported {what}"), &[("what", &what)]))
+            // (And which of the events aren't on all their days, in the engine's words.)
+            let messages: Vec<&str> = v.get("messages").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_str).collect();
+            let imported = i18n::fmt(tl!("Imported {what}"), &[("what", &what)]);
+            Some(if messages.is_empty() { imported } else { format!("{imported}. {}", messages.join(" ")) })
         }
         "people.fromMessage" if v.get("existing").and_then(Value::as_bool) == Some(true) => Some(tl!("Already in your contacts").to_string()),
         "folder.empty" => n("removed").map(|c| tln!(c, "{n} message removed", "{n} messages removed")),

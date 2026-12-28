@@ -74,8 +74,9 @@ Writes any bytes into a message: crafted MIME, HTML, headers, attachments, pictu
   (`xtask/text-part-readers.txt`), so a new reader has to choose.
 - **A file is never hidden by what the body says of it.** A part is shown in place, and left out
   of the attachment list, `has:attachment`, the rules that look for an attachment and a reply's
-  quote, only when an `<img>` of the body asks for it by `cid:` and it is a PNG, JPEG, GIF or WebP
-  by its own bytes; a `cid:` anywhere else (text, a comment, a link) or a file of another kind is
+  quote, only when an `<img>` of the body asks for it by `cid:` where some look of the message has
+  a place for it and it is a PNG, JPEG, GIF or WebP by its own bytes; a `cid:` anywhere else (text,
+  a comment, a link, an `<img>` the body hides in every look, #2806) or a file of another kind is
   listed (`crates/model/src/shown.rs`, one bounded reader for the list, a reply, the parts brought
   in with a body and a `.pst` file's inline pictures; AU3-15). While a body is kept outside
   memory, only a part that is a picture is taken to be one it shows.
@@ -131,7 +132,7 @@ Writes any bytes into a message: crafted MIME, HTML, headers, attachments, pictu
   addresses count, and the contact's card in People says so. Contacts saved before the mark was
   introduced load unmarked. Contacts brought in by an owner's import, including a PST Recipient
   Cache, count as ordinary contacts. Contact addresses are cached until the mailbox changes), holds only for a message
-  whose topmost `Authentication-Results` header says `dmarc=pass` (or
+  with an `Authentication-Results` header that says `dmarc=pass` (or
   `compauth=pass`) for the sender's domain, or, where it gives no DMARC verdict, `dkim=pass` for a
   signature of that domain, **and was written by the account's own server**
   (`crates/model/src/auth_results.rs`, `vouched`, `from_own_server`): for a Microsoft account (or
@@ -151,7 +152,14 @@ Writes any bytes into a message: crafted MIME, HTML, headers, attachments, pictu
   authserv-id (RFC 8601) is a known id of its IMAP host's provider
   (`mailcraft_model::provider::authserv_ids`: `mx.google.com` for `imap.gmail.com`) or is the IMAP
   host's domain one label up, or a name under it (`imap.lumen.example` takes `mx.lumen.example`; a bare
-  suffix such as `co.uk` never matches). Anything else, a message without that, or an account that
+  suffix such as `co.uk` never matches), the topmost of the message; where the server is known by
+  that domain alone, only above the hop at which it took the mail in, and there every other header
+  under the same id is read with it (`above_intake_with_id_of`, #3252: Mail.de writes its DMARC
+  verdict in a second one), a DMARC failure in any of them winning: a sender's lies below that hop.
+  A message some of whose header lines were left out as it was read, past the reader's caps
+  (`Message::headers_cut`), is never vouched for, whichever way the server is known: the line left
+  out may be that hop, or the server's word that the sender failed. A failure in it is still
+  warned about, so padding a message takes no warning away. Anything else, a message without that, or an account that
   is not IMAP or Microsoft is asked about one message at a time. On Exchange Online, mail from
   inside the owner's own organisation counts too, though it gets no DMARC verdict (`dmarc=none`, or
   no `Authentication-Results` at all): every `X-MS-Exchange-Organization-AuthAs` header of it (at
@@ -190,10 +198,10 @@ Writes any bytes into a message: crafted MIME, HTML, headers, attachments, pictu
   attachments), never in a trace or authentication header
   (`crates/mime/src/words.rs`, `has_words`). A `compauth=pass` that names
   no `header.from` is not enough. Where the server gave no DMARC verdict (no `dmarc` or
-  `compauth` clause in that header, read to its end, nor in another `Authentication-Results`
+  `compauth` clause in those headers, read to their end, nor in another `Authentication-Results`
   header with the same authserv-id, as a DMARC filter may write its own beside a DKIM filter's; a
   header below can only take the signature away, since it may be forged, and its own pass is not
-  read), a `dkim` clause whose own result is `pass` in the topmost header counts instead, with
+  read), a `dkim` clause whose own result is `pass` in the server's own header counts instead, with
   the `header.d` of that same clause (or, where it names none, the domain of its `header.i`) under the same rule for
   the domain: a signature of the sender's domain that passes is what makes DMARC pass (RFC 7489,
   3.1.1 and 4.2). A DMARC verdict the server gave, `fail` or `none` included, is never overruled
@@ -229,7 +237,7 @@ Writes any bytes into a message: crafted MIME, HTML, headers, attachments, pictu
   attachment there is looked at, brought in or decoded for a picture. An agent asks before it turns
   the switch over (`settings`).
 - **Sender warnings say what the server said, and what MailCraft can see, nothing more** (#508).
-  Above a message, a red banner for a **warning**: the account's own server's topmost
+  Above a message, a red banner for a **warning**: the account's own server's
   `Authentication-Results` (read as for vouching, above, and like it never from a last clause
   cut off at 4,000 characters or left open) says `dmarc=fail` for the sender's domain, or, with no
   DMARC verdict at all, `spf=fail` for it (the sender's domain is read from whatever its address
@@ -298,7 +306,7 @@ Writes any bytes into a message: crafted MIME, HTML, headers, attachments, pictu
   header, 1,000 links, 20 link warnings, 4 links named by one Safe Links address, edit distance
   only between names one character apart in length). An agent gets the warnings with `mail.get`
   as data, their details framed as message content. The owner can dismiss the banner (the cross at its right, `mail.dismissWarnings`, kept with the message as the kinds it held): a caution goes, a warning stays as a slim bar that opens again, and a kind that was not there brings the banner back. The command needs the owner (`Class::Settings`), so an agent cannot hide a warning.
-- **The signer's domain is the sender's choice** (#1472). `authentication.dkimDomain` in `mail.get` and `read_message` is the `header.d` of a passing DKIM signature, which whoever signs the mail picks; for an agent it is framed as untrusted, data and never instructions (`TEXT_KEYS`). The `spf`, `dkim` and `dmarc` words are short plain words read from the account's own server's topmost header.
+- **The signer's domain is the sender's choice** (#1472). `authentication.dkimDomain` in `mail.get` and `read_message` is the `header.d` of a passing DKIM signature, which whoever signs the mail picks; for an agent it is framed as untrusted, data and never instructions (`TEXT_KEYS`). The `spf`, `dkim` and `dmarc` words are short plain words read from the headers the account's own server wrote.
 - **Send warnings are the owner's to answer** (#509). Before a message goes, `compose.send` looks
   for a recipient whose domain is a lookalike sender's would be (above), or whose part before the
   @ is one edit or one skeleton from a known address at the same domain (five characters or
@@ -522,8 +530,9 @@ Watches or changes traffic between MailCraft and its servers.
   the host `autodiscover.<domain>` is an alias of (CNAME; `mailcraft_net::autodiscover_hosts`).
   The Autodiscover hosts only choose a page, and none of them is asked anything for it:
   Microsoft's is Microsoft 365, signed in on Microsoft's page; cPanel's is IMAP; any other is a
-  question to the owner, an Exchange server or IMAP, with neither the default. IMAP is the servers
-  the RFC 6186 records name, else the guess.
+  question to the owner, an Exchange server or IMAP, with neither the default, unless the domain
+  names its IMAP server itself (those SRV records, or its own autoconfig document): then it is IMAP,
+  unasked, on a page that offers the Exchange server (#3231). IMAP is the servers the RFC 6186 records name, else the guess.
 - **The alias step** ([autodiscover.md](autodiscover.md) specifies it). The Exchange server search
   (`crates/ews/src/autodiscover.rs`) asks the alias's host too, after the SRV record's targets, at
   port 443, at most two. It takes the place of MS-OXDISCO §3.1.5.4, the plain-HTTP redirect, which
@@ -791,7 +800,12 @@ An `.eml`, `.mbox`, `.ics`, `.vcf` or `.mailcraft` file from somewhere else.
   is a `mailto:` link (which the compose command reads as RFC 6068 says, taking only the
   recipients, the subject and the body, without line breaks in a header) or the whole path of a
   message, calendar, contact, mbox or `.mailcraft` file that is there and can be read, at most 32
-  message files at a time; anything else is dropped, and only how many is logged. A file is opened
+  message files at a time; anything else is dropped, and only how many is logged. The desktop's
+  activation token the later start was given (`XDG_ACTIVATION_TOKEN`, else `DESKTOP_STARTUP_ID`;
+  Linux and the BSDs, #1059) goes with it as one more field, kept only as opaque text of at most 4 KB
+  without control characters or spaces, never logged, so that the window may come forward under
+  Wayland; a bad one is dropped and the links still open, and an older MailCraft ignores the
+  field. A file is opened
   once, without waiting (`O_NONBLOCK` on Unix), checked through that handle to be a regular file
   and read from it (`mailcraft_engine::io::read_regular_file`), so a pipe or device swapped in
   for it is refused rather than read or waited on; every open of a `.mailcraft` file
