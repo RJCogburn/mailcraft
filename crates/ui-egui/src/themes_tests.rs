@@ -360,6 +360,17 @@ fn a_file_with_the_name_of_an_owners_theme_is_added_beside_it() {
     a.run("ui.importTheme", json!({})).unwrap();
     assert_eq!((names(&a), a.ui.theme_file.as_str()), (vec!["Night".into(), "night 3".into()], "night 3"));
 
+    // And when the plain name is.
+    a.execute("ui.removeTheme", json!({"name": "Night"})).unwrap();
+    a.run("ui.importTheme", json!({})).unwrap();
+    assert_eq!((names(&a), a.ui.theme_file.as_str()), (vec!["night 3".into()], "night 3"));
+    a.execute("ui.removeTheme", json!({"name": "night 3"})).unwrap();
+    for t in [theme("Night"), other.clone()] {
+        std::fs::write(&path, t.to_string()).unwrap();
+        a.run("ui.importTheme", json!({})).unwrap();
+    }
+    assert_eq!(names(&a), ["Night", "night 2"]);
+
     std::fs::write(&path, theme("Night").to_string()).unwrap();
     a.run("ui.importTheme", json!({})).unwrap();
     assert_eq!((names(&a).len(), a.ui.theme_file.as_str(), &a.ui.themes[0]), (2, "Night", &own));
