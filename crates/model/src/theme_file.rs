@@ -200,6 +200,17 @@ impl ThemeFile {
         &self.name
     }
 
+    /// The same theme under the first of "name 2", "name 3" and so on that isn't `taken`, the
+    /// name cut where the number needs the room. None when a thousand of them are.
+    pub fn renamed(&self, taken: impl Fn(&str) -> bool) -> Option<ThemeFile> {
+        (2..1000).find_map(|n| {
+            let number = format!(" {n}");
+            let start: String = self.name.chars().take(MAX_NAME.saturating_sub(number.len())).collect();
+            let name = name(&format!("{}{number}", start.trim_end()))?;
+            (!taken(&name)).then(|| ThemeFile { name, ..self.clone() })
+        })
+    }
+
     /// Whether it is a dark theme.
     pub fn dark(&self) -> bool {
         self.dark

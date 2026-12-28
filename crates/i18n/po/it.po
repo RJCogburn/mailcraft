@@ -27303,6 +27303,12 @@ msgid "You accepted this meeting."
 msgstr "Questa riunione è stata accettata."
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "You already have a theme named {name}, so this one was added as {new}."
+msgstr "Esiste già un tema chiamato {name}, quindi questo è stato aggiunto come {new}."
+
+#. interface
 #: crates/ui-egui/src/themes/creator.rs
 #, fuzzy
 msgid "You already have a theme with that name. Replacing it can't be undone."

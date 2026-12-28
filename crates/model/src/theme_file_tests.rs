@@ -7,7 +7,7 @@ use proptest::prelude::*;
 use serde_json::{Value, json};
 
 use crate::Rgb;
-use crate::theme_file::{MAX_BYTES, Part, Refused, ThemeFile};
+use crate::theme_file::{MAX_BYTES, MAX_NAME, Part, Refused, ThemeFile};
 
 fn theme() -> Value {
     json!({"mailcraftTheme": 1, "name": "Slate", "base": "dark", "colors": {"window": "#23282f", "accent": "#7FB4E6"}})
@@ -130,4 +130,16 @@ proptest! {
             prop_assert_eq!(ThemeFile::parse(t.to_value().to_string().as_bytes()).unwrap(), t);
         }
     }
+}
+
+#[test]
+fn a_theme_is_renamed_to_the_first_name_that_is_free() {
+    let t = ThemeFile::parse(theme().to_string().as_bytes()).unwrap();
+    let other = t.renamed(|n| n == "Slate 2").unwrap();
+    assert_eq!((other.name(), other.dark(), other.colors()), ("Slate 3", t.dark(), t.colors()));
+    // The longest name stays within the most, cut between characters.
+    let long = ThemeFile::from_value(&with("name", json!("é".repeat(MAX_NAME)))).unwrap().renamed(|_| false).unwrap();
+    assert_eq!(long.name(), format!("{} 2", "é".repeat(MAX_NAME - 2)));
+    assert_eq!(ThemeFile::from_value(&long.to_value()).unwrap(), long);
+    assert_eq!(t.renamed(|_| true), None);
 }

@@ -27288,6 +27288,12 @@ msgid "You accepted this meeting."
 msgstr "您已接受此会议。"
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "You already have a theme named {name}, so this one was added as {new}."
+msgstr "您已有名为 {name} 的主题，因此此主题已添加为 {new}。"
+
+#. interface
 #: crates/ui-egui/src/themes/creator.rs
 #, fuzzy
 msgid "You already have a theme with that name. Replacing it can't be undone."

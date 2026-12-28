@@ -3,7 +3,7 @@
 > **Status:** current · **Written:** 2026-12-25 · **Last updated:** 2026-12-25 · **Change:** minor
 
 A theme is a small file of colors. Choose one in **File › Options › General › Interface theme**:
-MailCraft comes with Warm Light, Slate, Parchment, Harbour, Forest, Desert and Ocean, and **Import Theme…** adds your own. **Export
+MailCraft comes with Warm Light, Slate, Parchment, Harbour, Forest, Sandstone and Ocean, and **Import Theme…** adds your own. **Export
 Theme…** saves the one in use. **Create Theme…** makes a theme in the app:
 name it, choose light or dark, and set the window, panel, surface, ribbon and accent colors, with one
 picker for the swatch you press or by typing a code. A live picture shows the result, and a color that
@@ -12,7 +12,7 @@ with the same name is only replaced by the button that says **Replace Theme**.
 
 No file is needed just to pick a color. Under the themes, **Accent** sets your own, and **Show the
 accent color on the title bar** puts it on the title bar and the row of tabs, in any theme and in
-place of a theme's `titleBar`. Parchment, Harbour, Forest, Desert and Ocean have an accent of their
+place of a theme's `titleBar`. Parchment, Harbour, Forest, Sandstone and Ocean have an accent of their
 own; **Use my accent color instead of the theme's** shows yours there too. Both choices are the
 window's: they aren't part of a theme, and an exported theme doesn't carry them.
 
@@ -32,7 +32,7 @@ window's: they aren't part of a theme, and an exported theme doesn't carry them.
 | Field | What it is |
 |---|---|
 | `mailcraftTheme` | the version of the format: `1` |
-| `name` | 1 to 40 characters. A theme with the name of one of yours replaces it; the names of MailCraft's own are taken |
+| `name` | 1 to 40 characters. A file with the name of one of your themes is added under another name, such as "Dusk 2"; the names of MailCraft's own are taken |
 | `base` | `light` or `dark`: what the theme starts from |
 | `colors` | any of the colors below, each written `#RRGGBB`. One that is left out comes from the base or is worked out from the others |
 

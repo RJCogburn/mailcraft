@@ -5550,3 +5550,31 @@ fn a_spacer_row_at_the_foot_of_a_column_keeps_its_room_in_the_pane() {
         assert!(after(foot) - after("") >= 29.0, "{table}");
     }
 }
+
+/// Two themes of one base can have the same link colour: a message that is open is laid out again
+/// all the same, in the colours of the one in use (#1203).
+#[test]
+fn an_open_message_takes_the_colours_of_a_theme_that_changes() {
+    let (app, ids) = corpus_app(false);
+    let id = id_of(&ids, "receipt");
+    let mut harness = window(app, (1280.0, 800.0));
+    let theme = |part: &str, color: &str| {
+        let mut colors = json!({"surface": "#202830", "panel": "#202830", "text": "#F0F0F0", "textDim": "#C8C8C8", "border": "#50585F"});
+        colors[part] = json!(color);
+        json!({"theme": {"mailcraftTheme": 1, "name": "Mine", "base": "dark", "colors": colors}})
+    };
+    harness.state_mut().execute("ui.importTheme", theme("text", "#F0F0F0")).unwrap();
+    select(&mut harness, id);
+    harness.run_steps(8);
+    for (part, color) in [("surface", "#26303A"), ("text", "#FFFFFF"), ("textDim", "#D8D8D8"), ("panel", "#28323C")] {
+        let begun = super::view::layouts_begun(&harness.ctx);
+        harness.state_mut().execute("ui.importTheme", theme(part, color)).unwrap();
+        harness.run_steps(8);
+        assert!(super::view::layouts_begun(&harness.ctx) > begun, "{part}");
+        let begun = super::view::layouts_begun(&harness.ctx);
+        harness.run_steps(8);
+        assert_eq!(super::view::layouts_begun(&harness.ctx), begun, "{part}: once is enough");
+        harness.state_mut().execute("ui.importTheme", theme("text", "#F0F0F0")).unwrap();
+        harness.run_steps(8);
+    }
+}

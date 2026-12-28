@@ -3299,6 +3299,7 @@ impl MailApp {
     /// Restore preferences saved by [`MailApp::prefs`].
     pub fn apply_prefs(&mut self, ui: UiState) {
         self.ui = UiState { window: ui.restored_window(), ..ui };
+        themes::settle(&mut self.ui);
         self.ui.backstage = false;
         // As in Outlook, a run starts on Home, and File on Info: where the owner last was isn't
         // where they want to start.

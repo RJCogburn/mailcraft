@@ -49,7 +49,7 @@ fn shown(a: &mut MailApp, ctx: &egui::Context) -> Tokens {
 #[test]
 fn mailcrafts_own_themes_are_all_read() {
     let names: Vec<&str> = themes::built_in().iter().map(|t| t.name()).collect();
-    assert_eq!(names, ["Warm Light", "Slate", "Parchment", "Harbour", "Forest", "Desert", "Ocean"]);
+    assert_eq!(names, ["Warm Light", "Slate", "Parchment", "Harbour", "Forest", "Sandstone", "Ocean"]);
 }
 
 #[test]
@@ -149,7 +149,7 @@ fn themes_are_saved_and_a_damaged_one_costs_nothing_else() {
     bad["colors"]["surface"] = json!("#FFFFFF");
     let many: Vec<Value> = (0..200).map(|i| theme(&format!("T{i}"))).collect();
     for (kept, themes) in [
-        (1, json!([bad, 5, null, theme("Night"), theme("night"), theme("Slate")])),
+        (2, json!([bad, 5, null, theme("Night"), theme("night"), theme("Slate")])),
         (0, json!({"a": 1})),
         (0, json!("x")),
         (0, json!(null)),
@@ -321,4 +321,81 @@ fn the_accent_switches_are_saved_and_junk_changes_nothing() {
     assert!(back.accent_title_bar && back.own_accent);
     let bad: UiState = serde_json::from_value(json!({"theme": "dark", "accentTitleBar": 7, "ownAccent": "x"})).unwrap();
     assert_eq!((bad.theme, bad.accent_title_bar, bad.own_accent), (Appearance::Dark, false, false));
+}
+
+/// A picked file never takes the place of a theme the owner has: it comes in under another name,
+/// and the window says so. The very same theme isn't there twice.
+#[test]
+fn a_file_with_the_name_of_an_owners_theme_is_added_beside_it() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("x.mailcrafttheme");
+    let mut other = theme("night");
+    other["colors"]["surface"] = json!("#302040");
+    std::fs::write(&path, other.to_string()).unwrap();
+    let mut a = app_picking(&path);
+    a.execute("ui.importTheme", json!({"theme": theme("Night")})).unwrap();
+    let own = a.ui.themes[0].clone();
+    let names = |a: &MailApp| a.ui.themes.iter().map(|t| t.name().to_string()).collect::<Vec<_>>();
+
+    a.run("ui.importTheme", json!({})).unwrap();
+    assert_eq!((names(&a), a.ui.theme_file.as_str()), (vec!["Night".into(), "night 2".into()], "night 2"));
+    assert_eq!(a.ui.themes[0], own);
+    assert_eq!(a.ui.themes[1].to_value()["colors"], other["colors"]);
+    let said = a.status_msg.clone().unwrap().0;
+    assert!(said.contains("Night") && said.contains("night 2"), "{said}");
+    a.run("ui.importTheme", json!({})).unwrap();
+    assert_eq!(names(&a), ["Night", "night 2", "night 3"]);
+
+    std::fs::write(&path, theme("Night").to_string()).unwrap();
+    a.run("ui.importTheme", json!({})).unwrap();
+    assert_eq!((names(&a).len(), a.ui.theme_file.as_str(), &a.ui.themes[0]), (3, "Night", &own));
+
+    // With no room for one more, nothing is lost and it is said.
+    std::fs::write(&path, other.to_string()).unwrap();
+    for i in names(&a).len()..MAX_THEMES {
+        a.execute("ui.importTheme", json!({"theme": theme(&format!("T{i}"))})).unwrap();
+    }
+    let _ = a.run("ui.importTheme", json!({}));
+    assert!(a.theme_note.is_some() && a.ui.themes.len() == MAX_THEMES && a.ui.themes[0] == own);
+}
+
+/// A version of MailCraft that brings a theme with the name of one of the owner's leaves theirs
+/// there, in use if it was, and saved so.
+#[test]
+fn an_owners_theme_outlives_one_of_mailcrafts_with_its_name() {
+    let saved = |using: &str| {
+        let themes = json!([theme("Slate"), theme("Slate 2"), theme("Night")]);
+        serde_json::from_value::<UiState>(json!({"themes": themes, "themeFile": using})).unwrap()
+    };
+    for (using, then) in [("slate", "Slate 3"), ("Night", "Night"), ("Slate 2", "Slate 2"), ("", "")] {
+        let mut a = app();
+        a.apply_prefs(saved(using));
+        let names: Vec<_> = a.ui.themes.iter().map(|t| t.name()).collect();
+        assert_eq!((names, a.ui.theme_file.as_str()), (vec!["Slate 3", "Slate 2", "Night"], then), "{using}");
+        assert_eq!(a.ui.themes[0].to_value()["colors"], theme("Slate")["colors"]);
+        // Saved and read again, nothing more changes.
+        let mut b = app();
+        b.apply_prefs(serde_json::from_value(serde_json::to_value(&a.ui).unwrap()).unwrap());
+        assert_eq!((&b.ui.themes, &b.ui.theme_file), (&a.ui.themes, &a.ui.theme_file));
+    }
+}
+
+/// The longest name stays on its card.
+#[test]
+fn a_long_name_ends_on_its_card() {
+    let name = "W".repeat(mailcraft_model::theme_file::MAX_NAME);
+    let mut h = crate::people_view::testing::window("view.mail");
+    h.state_mut().execute("ui.importTheme", json!({"theme": theme(&name)})).unwrap();
+    h.state_mut().execute("ui.backstage", json!({"value": true, "page": "options"})).unwrap();
+    h.run_steps(4);
+    let widths: Vec<(bool, f32)> = h
+        .output()
+        .shapes
+        .iter()
+        .filter_map(|s| match &s.shape {
+            egui::Shape::Text(t) if t.galley.text() == name => Some((t.galley.elided, t.galley.size().x)),
+            _ => None,
+        })
+        .collect();
+    assert!(!widths.is_empty() && widths.iter().all(|(cut, width)| *cut && *width <= 168.0), "{widths:?}");
 }

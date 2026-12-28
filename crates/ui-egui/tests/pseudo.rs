@@ -38,7 +38,7 @@ const ALLOWED: &[&str] = &[
     "Parchment",
     "Harbour",
     "Forest",
-    "Desert",
+    "Sandstone",
     "Ocean",
     // A language is named in its own language; the pseudo one has no other name.
     "Pseudo",

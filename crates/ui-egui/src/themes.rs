@@ -41,7 +41,7 @@ const BUILT_IN: [&str; 7] = [
     r##"{"mailcraftTheme": 1, "name": "Forest", "base": "dark", "colors": {
         "window": "#24332B", "panel": "#2A3B32", "surface": "#33483D", "ribbon": "#3B5547",
         "text": "#EDF3EF", "textDim": "#BDD0C4", "border": "#55705F", "accent": "#76B895"}}"##,
-    r##"{"mailcraftTheme": 1, "name": "Desert", "base": "light", "colors": {
+    r##"{"mailcraftTheme": 1, "name": "Sandstone", "base": "light", "colors": {
         "window": "#F0E3CC", "panel": "#F7EDDC", "surface": "#FCF8EF", "ribbon": "#FFFFFF",
         "text": "#3C3428", "textDim": "#746653", "border": "#D8C8A8", "accent": "#A66A32"}}"##,
     r##"{"mailcraftTheme": 1, "name": "Ocean", "base": "dark", "colors": {
@@ -96,11 +96,27 @@ pub(crate) fn choice(ui: &UiState) -> ThemeChoice {
     }
 }
 
+/// Settings just read: a theme of the owner's that has the name of one MailCraft comes with, which
+/// a newer version may have brought, is kept under another, and stays in use if it was.
+pub(crate) fn settle(ui: &mut UiState) {
+    while let Some(at) = ui.themes.iter().position(|t| built_in().iter().any(|b| b.is_named(t.name()))) {
+        let Some(old) = ui.themes.get(at) else { return };
+        let Some(new) = old.renamed(|name| find(ui, name).is_some()) else { return };
+        // (Until then the name could only be the owner's: MailCraft's own were never given away.)
+        if old.is_named(&ui.theme_file) {
+            ui.theme_file = new.name().to_string();
+        }
+        if let Some(kept) = ui.themes.get_mut(at) {
+            *kept = new;
+        }
+    }
+}
+
 /// The owner's themes in `ui.json`. Someone may have edited that file: each theme is read as
 /// strictly as from a file of its own, and one that isn't taken is left out, never the whole of
 /// the settings.
 pub mod kept {
-    use super::{MAX_THEMES, ThemeFile, Value, built_in};
+    use super::{MAX_THEMES, ThemeFile, Value};
 
     pub fn serialize<S: serde::Serializer>(themes: &[ThemeFile], s: S) -> Result<S::Ok, S::Error> {
         s.collect_seq(themes.iter().map(ThemeFile::to_value))
@@ -110,7 +126,7 @@ pub mod kept {
         let value = <Value as serde::Deserialize>::deserialize(d)?;
         let mut themes: Vec<ThemeFile> = Vec::new();
         for theme in value.as_array().into_iter().flatten().filter_map(|t| ThemeFile::from_value(t).ok()) {
-            if themes.len() < MAX_THEMES && !built_in().iter().chain(&themes).any(|t| t.is_named(theme.name())) {
+            if themes.len() < MAX_THEMES && !themes.iter().any(|t| t.is_named(theme.name())) {
                 themes.push(theme);
             }
         }
@@ -159,7 +175,7 @@ pub(crate) fn command(app: &mut MailApp, id: &str, p: &Value) -> Option<Result<V
             Ok(json!({"name": theme}))
         }),
         "ui.importTheme" => match p.get("theme") {
-            Some(theme) => add(app, ThemeFile::from_value(theme)),
+            Some(theme) => ThemeFile::from_value(theme).map_err(why).and_then(|theme| add(app, theme)),
             None => Err("`theme` is the contents of a theme file".into()),
         },
         "ui.exportTheme" => named_or_in_use(app, p).map(|t| json!({"name": t.name(), "theme": t.to_value()})),
@@ -188,9 +204,8 @@ pub(crate) fn reached<'a>(app: &'a MailApp, id: &str, p: &Value) -> Option<&'a T
     }
 }
 
-/// Keep a theme that was read, in place of the owner's own of that name, and use it.
-fn add(app: &mut MailApp, read: Result<ThemeFile, Refused>) -> Result<Value, String> {
-    let theme = read.map_err(why)?;
+/// Keep `theme`, in place of the owner's own of that name, and use it.
+fn add(app: &mut MailApp, theme: ThemeFile) -> Result<Value, String> {
     if built_in().iter().any(|t| t.is_named(theme.name())) {
         return Err(tl!("A theme that comes with MailCraft has that name. Give yours another one.").into());
     }
@@ -262,13 +277,32 @@ fn write(_: &str, _: &[u8]) -> Result<(), String> {
 }
 
 /// Take in the file the owner picked, or say why not.
+///
+/// The file may have the name of a theme the owner already has: theirs stays, and the file's is
+/// added under another name. The very same theme is only used.
 pub(crate) fn picked(app: &mut MailApp, bytes: Result<Vec<u8>, String>) -> Result<Value, String> {
-    let r = bytes.and_then(|bytes| add(app, ThemeFile::parse(&bytes)));
+    let read = bytes.and_then(|bytes| ThemeFile::parse(&bytes).map_err(why));
+    let mut same_name = None;
+    let r = read.and_then(|theme| {
+        let own = app.ui.themes.iter().find(|t| t.is_named(theme.name()));
+        let Some(own) = own.filter(|t| (t.dark(), t.colors()) != (theme.dark(), theme.colors())) else { return add(app, theme) };
+        let new = theme
+            .renamed(|name| find(&app.ui, name).is_some())
+            .ok_or_else(|| tl!("You have as many themes as MailCraft keeps. Remove one first.").to_string())?;
+        same_name = Some(own.name().to_string());
+        add(app, new)
+    });
     app.theme_note = r.as_ref().err().cloned();
     match &r {
         Ok(v) => {
             let name = v.get("name").and_then(Value::as_str).unwrap_or_default().to_string();
-            app.status(crate::i18n::fmt(tl!("Added the theme {name}"), &[("name", &name)]));
+            app.status(match &same_name {
+                Some(own) => crate::i18n::fmt(
+                    tl!("You already have a theme named {name}, so this one was added as {new}."),
+                    &[("name", own.as_str()), ("new", name.as_str())],
+                ),
+                None => crate::i18n::fmt(tl!("Added the theme {name}"), &[("name", &name)]),
+            });
         }
         Err(e) => app.status(e.clone()),
     }
@@ -371,7 +405,14 @@ fn theme_card(ui: &mut Ui, name: &str, preview: &Tokens, selected: bool, outer: 
     painter.rect_filled(Rect::from_min_size(pos2(picture.min.x + 7.0, picture.min.y + 20.0), vec2(24.0, 4.0)), 2.0, preview.text_dim);
 
     let label_rect = Rect::from_min_max(pos2(rect.min.x, picture.max.y + 3.0), pos2(rect.max.x, rect.max.y - 3.0));
-    painter.text(label_rect.center(), egui::Align2::CENTER_CENTER, name, regular(11.5), if selected { outer.accent } else { outer.text });
+    // A name too long for the card ends in an ellipsis, and is whole in the tip.
+    let ink = if selected { outer.accent } else { outer.text };
+    let mut job = egui::text::LayoutJob::simple_singleline(name.to_owned(), regular(11.5), ink);
+    job.wrap = egui::text::TextWrapping::truncate_at_width(label_rect.width() - 12.0);
+    let galley = painter.layout_job(job);
+    let cut = galley.elided;
+    painter.galley(egui::Align2::CENTER_CENTER.align_size_within_rect(galley.size(), label_rect).min, galley, ink);
+    let response = if cut { response.on_hover_text(name) } else { response };
 
     response.clicked()
 }
