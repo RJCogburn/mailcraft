@@ -288,14 +288,18 @@ pub(crate) fn picked(app: &mut MailApp, bytes: Result<Vec<u8>, String>) -> Resul
     let read = bytes.and_then(|bytes| ThemeFile::parse(&bytes).map_err(why));
     let mut same_name = None;
     let r = read.and_then(|theme| {
-        let other = |t: &ThemeFile| (t.dark(), t.colors()) != (theme.dark(), theme.colors());
-        let Some(own) = app.ui.themes.iter().find(|t| t.is_named(theme.name()) && other(t)) else { return add(app, theme) };
-        let new = theme
-            .renamed(|name| find(&app.ui, name).is_some_and(other))
-            .ok_or_else(|| tl!("You have as many themes as MailCraft keeps. Remove one first.").to_string())?;
-        if find(&app.ui, new.name()).is_none() {
-            same_name = Some(own.name().to_string());
+        let same = |t: &ThemeFile| (t.dark(), t.colors()) == (theme.dark(), theme.colors());
+        let Some(own) = app.ui.themes.iter().find(|t| t.is_named(theme.name()) && !same(t)) else { return add(app, theme) };
+        // (Under any number: one before it may have been removed since.)
+        let numbered = |t: &ThemeFile| theme.renamed(|name| !t.is_named(name)).is_some();
+        if let Some(there) = app.ui.themes.iter().find(|t| same(t) && numbered(t)) {
+            let there = there.clone();
+            return add(app, there);
         }
+        let new = theme
+            .renamed(|name| find(&app.ui, name).is_some())
+            .ok_or_else(|| tl!("You have as many themes as MailCraft keeps. Remove one first.").to_string())?;
+        same_name = Some(own.name().to_string());
         add(app, new)
     });
     // (Options covers the status bar, so what the owner has to know is said there too.)

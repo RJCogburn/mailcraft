@@ -355,10 +355,14 @@ fn a_file_with_the_name_of_an_owners_theme_is_added_beside_it() {
     std::fs::write(&path, other.to_string()).unwrap();
     a.run("ui.importTheme", json!({})).unwrap();
     assert_eq!(names(&a), ["Night", "night 2", "night 3"]);
+    // Also when a number before it is free again.
+    a.execute("ui.removeTheme", json!({"name": "night 2"})).unwrap();
+    a.run("ui.importTheme", json!({})).unwrap();
+    assert_eq!((names(&a), a.ui.theme_file.as_str()), (vec!["Night".into(), "night 3".into()], "night 3"));
 
     std::fs::write(&path, theme("Night").to_string()).unwrap();
     a.run("ui.importTheme", json!({})).unwrap();
-    assert_eq!((names(&a).len(), a.ui.theme_file.as_str(), &a.ui.themes[0]), (3, "Night", &own));
+    assert_eq!((names(&a).len(), a.ui.theme_file.as_str(), &a.ui.themes[0]), (2, "Night", &own));
 
     // With no room for one more, nothing is lost and it is said.
     other["colors"]["surface"] = json!("#302020");
