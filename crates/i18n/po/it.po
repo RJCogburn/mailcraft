@@ -5421,7 +5421,7 @@ msgid "DOMAIN\\user or you@example.org; empty for your address"
 msgstr "DOMINIO\\utente oppure tu@example.org; vuoto per usare il tuo indirizzo"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Dark"
 msgstr "Scuro"
@@ -10533,7 +10533,7 @@ msgid "Licences"
 msgstr "Licenze"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Light"
 msgstr "Chiaro"
@@ -11670,17 +11670,17 @@ msgstr "Segnato come letto"
 msgid "Marked on top"
 msgstr "Contrassegnati in alto"
 
+#. name
+#: crates/ui-egui/src/window_frame.rs
+#, fuzzy
+msgid "Match MailCraft's theme"
+msgstr "Adatta al tema di MailCraft"
+
 #. interface
 #: crates/ui-egui/src/find_replace.rs
 #, fuzzy
 msgid "Match case"
 msgstr "Maiuscole/minuscole"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Match the window frame to the system's light or dark setting"
-msgstr "Adatta la cornice della finestra all'impostazione chiara o scura del sistema"
 
 #. date and time
 #: crates/i18n/src/date.rs
@@ -26128,7 +26128,7 @@ msgid "Use my own working hours"
 msgstr "Usa il mio orario di lavoro"
 
 #. name
-#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs
+#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Use system setting"
 msgstr "Usa impostazione di sistema"
@@ -26722,8 +26722,15 @@ msgstr "Finestra"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
-msgid "Window Frame Follows the System"
-msgstr ""
+#, fuzzy
+msgid "Window Frame"
+msgstr "Cornice della finestra"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Window frame"
+msgstr "Cornice della finestra"
 
 #. interface
 #: crates/ui-egui/src/security.rs

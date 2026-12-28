@@ -5445,7 +5445,7 @@ msgid "DOMAIN\\user or you@example.org; empty for your address"
 msgstr "DOMENA\\uporabnik ali vi@example.org; prazno za vaš naslov"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Dark"
 msgstr "Temno"
@@ -10599,7 +10599,7 @@ msgid "Licences"
 msgstr "Licence"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Light"
 msgstr "Svetla"
@@ -11738,17 +11738,17 @@ msgstr "Označeno kot prebrano"
 msgid "Marked on top"
 msgstr "Označeno na vrhu"
 
+#. name
+#: crates/ui-egui/src/window_frame.rs
+#, fuzzy
+msgid "Match MailCraft's theme"
+msgstr "Prilagodi temi MailCrafta"
+
 #. interface
 #: crates/ui-egui/src/find_replace.rs
 #, fuzzy
 msgid "Match case"
 msgstr "Upoštevaj velike in male črke"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Match the window frame to the system's light or dark setting"
-msgstr "Prilagodi okvir okna svetli ali temni nastavitvi sistema"
 
 #. date and time
 #: crates/i18n/src/date.rs
@@ -26310,7 +26310,7 @@ msgid "Use my own working hours"
 msgstr "Uporabi svoj delovni čas"
 
 #. name
-#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs
+#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Use system setting"
 msgstr "Uporabi sistemsko nastavitev"
@@ -26908,8 +26908,15 @@ msgstr "Okno"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
-msgid "Window Frame Follows the System"
-msgstr ""
+#, fuzzy
+msgid "Window Frame"
+msgstr "Okvir okna"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Window frame"
+msgstr "Okvir okna"
 
 #. interface
 #: crates/ui-egui/src/security.rs

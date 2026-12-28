@@ -5421,7 +5421,7 @@ msgid "DOMAIN\\user or you@example.org; empty for your address"
 msgstr "DOMAIN\\user 或 you@example.org；留空则使用您的地址"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Dark"
 msgstr "深色"
@@ -10526,7 +10526,7 @@ msgid "Licences"
 msgstr "许可证"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Light"
 msgstr "浅色"
@@ -11662,17 +11662,17 @@ msgstr "已标记为已读"
 msgid "Marked on top"
 msgstr "已标记的在上"
 
+#. name
+#: crates/ui-egui/src/window_frame.rs
+#, fuzzy
+msgid "Match MailCraft's theme"
+msgstr "与 MailCraft 主题一致"
+
 #. interface
 #: crates/ui-egui/src/find_replace.rs
 #, fuzzy
 msgid "Match case"
 msgstr "区分大小写"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Match the window frame to the system's light or dark setting"
-msgstr "使窗口边框与系统的浅色或深色设置一致"
 
 #. date and time
 #: crates/i18n/src/date.rs
@@ -26109,7 +26109,7 @@ msgid "Use my own working hours"
 msgstr "使用我自己的工作时间"
 
 #. name
-#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs
+#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Use system setting"
 msgstr "使用系统设置"
@@ -26707,8 +26707,15 @@ msgstr "窗口"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
-msgid "Window Frame Follows the System"
-msgstr ""
+#, fuzzy
+msgid "Window Frame"
+msgstr "窗口边框"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Window frame"
+msgstr "窗口边框"
 
 #. interface
 #: crates/ui-egui/src/security.rs

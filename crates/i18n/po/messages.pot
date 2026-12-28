@@ -4517,7 +4517,7 @@ msgid "DOMAIN\\user or you@example.org; empty for your address"
 msgstr ""
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 msgid "Dark"
 msgstr ""
 
@@ -8759,7 +8759,7 @@ msgid "Licences"
 msgstr ""
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 msgid "Light"
 msgstr ""
 
@@ -9704,14 +9704,14 @@ msgstr ""
 msgid "Marked on top"
 msgstr ""
 
-#. interface
-#: crates/ui-egui/src/find_replace.rs
-msgid "Match case"
+#. name
+#: crates/ui-egui/src/window_frame.rs
+msgid "Match MailCraft's theme"
 msgstr ""
 
 #. interface
-#: crates/ui-egui/src/backstage.rs
-msgid "Match the window frame to the system's light or dark setting"
+#: crates/ui-egui/src/find_replace.rs
+msgid "Match case"
 msgstr ""
 
 #. date and time
@@ -21728,7 +21728,7 @@ msgid "Use my own working hours"
 msgstr ""
 
 #. name
-#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs
+#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs crates/ui-egui/src/window_frame.rs
 msgid "Use system setting"
 msgstr ""
 
@@ -22226,7 +22226,12 @@ msgstr ""
 
 #. command label
 #: crates/ui-egui/src/lib.rs
-msgid "Window Frame Follows the System"
+msgid "Window Frame"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+msgid "Window frame"
 msgstr ""
 
 #. interface

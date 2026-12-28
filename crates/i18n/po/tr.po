@@ -5433,7 +5433,7 @@ msgid "DOMAIN\\user or you@example.org; empty for your address"
 msgstr "ETKİALANI\\kullanıcı veya siz@example.org; kendi adresiniz için boş bırakın"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Dark"
 msgstr "Koyu"
@@ -10555,7 +10555,7 @@ msgid "Licences"
 msgstr "Lisanslar"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Light"
 msgstr "Açık"
@@ -11692,17 +11692,17 @@ msgstr "Okundu olarak işaretlendi"
 msgid "Marked on top"
 msgstr "İşaretliler üstte"
 
+#. name
+#: crates/ui-egui/src/window_frame.rs
+#, fuzzy
+msgid "Match MailCraft's theme"
+msgstr "MailCraft temasına uydur"
+
 #. interface
 #: crates/ui-egui/src/find_replace.rs
 #, fuzzy
 msgid "Match case"
 msgstr "Büyük/küçük harf eşleştir"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Match the window frame to the system's light or dark setting"
-msgstr "Pencere çerçevesini sistemin açık veya koyu ayarına uydur"
 
 #. date and time
 #: crates/i18n/src/date.rs
@@ -26186,7 +26186,7 @@ msgid "Use my own working hours"
 msgstr "Kendi çalışma saatlerimi kullan"
 
 #. name
-#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs
+#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Use system setting"
 msgstr "Sistem ayarını kullan"
@@ -26782,8 +26782,15 @@ msgstr "Pencere"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
-msgid "Window Frame Follows the System"
-msgstr ""
+#, fuzzy
+msgid "Window Frame"
+msgstr "Pencere çerçevesi"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Window frame"
+msgstr "Pencere çerçevesi"
 
 #. interface
 #: crates/ui-egui/src/security.rs

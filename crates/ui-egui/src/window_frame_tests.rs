@@ -6,6 +6,7 @@ use egui::{SystemTheme, Theme, ViewportCommand, ViewportId};
 use mailcraft_engine::Session;
 use serde_json::json;
 
+use crate::window_frame::Look;
 use crate::{MailApp, Services, UiState};
 
 const NOW: i64 = 1_791_993_600;
@@ -56,13 +57,13 @@ fn the_frame_is_mailcrafts_until_the_owner_wants_the_systems() {
     a.execute("ui.theme", json!({"value": "light"})).unwrap();
     assert_eq!(main(&mut a, Theme::Dark), [SystemTheme::Light], "MailCraft's look, on a dark system");
 
-    a.execute("ui.systemFrame", json!({"on": true})).unwrap();
+    a.execute("ui.windowFrame", json!({"value": "system"})).unwrap();
     assert_eq!(main(&mut a, Theme::Dark), [followed(SystemTheme::Dark)]);
     assert!(!crate::theme::Tokens::get(&ctx).dark, "what is inside stays light");
     // A theme of colours changes nothing of it.
     a.execute("ui.useTheme", json!({"name": "Warm Light"})).unwrap();
     assert!(main(&mut a, Theme::Dark).is_empty());
-    a.execute("ui.systemFrame", json!({"on": false})).unwrap();
+    a.execute("ui.windowFrame", json!({"value": "theme"})).unwrap();
     assert_eq!(main(&mut a, Theme::Dark), [SystemTheme::Light], "and back");
 }
 
@@ -72,7 +73,7 @@ fn a_frame_that_follows_the_system_changes_with_it() {
     let (mut a, ctx) = (app(), egui::Context::default());
     let root = ViewportId::ROOT;
     a.execute("ui.theme", json!({"value": "light"})).unwrap();
-    a.execute("ui.systemFrame", json!({"on": true})).unwrap();
+    a.execute("ui.windowFrame", json!({"value": "system"})).unwrap();
     // (`logic` runs before the pass that brings the system's change.)
     let mut settled = |system| [pass(&mut a, &ctx, root, &[root], system), pass(&mut a, &ctx, root, &[root], system)].concat();
     assert_eq!(settled(None), [SystemTheme::SystemDefault], "a desktop that doesn't say");
@@ -89,7 +90,7 @@ fn every_window_is_told_and_one_opened_again_is_told_again() {
     pass(&mut a, &ctx, root, &both, Some(Theme::Dark));
     // A window of its own reports a light system on Linux (#266): the main window's counts.
     assert_eq!(pass(&mut a, &ctx, message, &both, Some(Theme::Light)), [SystemTheme::Light]);
-    a.execute("ui.systemFrame", json!({"on": true})).unwrap();
+    a.execute("ui.windowFrame", json!({"value": "system"})).unwrap();
     for window in both {
         assert_eq!(pass(&mut a, &ctx, window, &both, Some(Theme::Dark)), [followed(SystemTheme::Dark)]);
     }
@@ -99,15 +100,50 @@ fn every_window_is_told_and_one_opened_again_is_told_again() {
 }
 
 #[test]
+fn a_frame_can_stay_light_or_dark_whatever_changes() {
+    let (mut a, ctx) = (app(), egui::Context::default());
+    let root = ViewportId::ROOT;
+    for (value, wanted) in [("dark", SystemTheme::Dark), ("light", SystemTheme::Light)] {
+        a.execute("ui.theme", json!({"value": "light"})).unwrap();
+        a.execute("ui.windowFrame", json!({"value": value})).unwrap();
+        let first = pass(&mut a, &ctx, root, &[root], Some(Theme::Light));
+        assert_eq!(first.last(), Some(&wanted), "{value}");
+        // The theme, the system, and a theme that follows the system: none of them changes it.
+        for theme in ["dark", "light", "system"] {
+            a.execute("ui.theme", json!({"value": theme})).unwrap();
+            for system in [Some(Theme::Dark), Some(Theme::Light), None] {
+                for _ in 0..2 {
+                    assert!(pass(&mut a, &ctx, root, &[root], system).is_empty(), "{value}, {theme}, {system:?}");
+                }
+            }
+        }
+    }
+}
+
+#[test]
 fn the_choice_is_saved_and_junk_is_refused() {
     let mut a = app();
-    assert!(!a.ui.system_frame);
-    a.execute("ui.systemFrame", json!({"on": true})).unwrap();
-    for junk in [json!({}), json!({"on": "yes"}), json!(null)] {
-        assert!(a.execute("ui.systemFrame", junk).is_err());
+    assert_eq!(a.ui.window_frame, Look::Theme);
+    a.execute("ui.windowFrame", json!({"value": "dark"})).unwrap();
+    for junk in [json!({}), json!({"value": "blue"}), json!({"value": true}), json!({"on": true}), json!(null)] {
+        assert!(a.execute("ui.windowFrame", junk).is_err());
     }
     let saved = serde_json::to_value(&a.ui).unwrap();
-    assert_eq!(saved["systemFrame"], true);
-    assert!(serde_json::from_value::<UiState>(saved).unwrap().system_frame);
-    assert!(!serde_json::from_value::<UiState>(json!({"systemFrame": 7})).unwrap().system_frame);
+    assert_eq!(saved["windowFrame"], "dark");
+    assert_eq!(serde_json::from_value::<UiState>(saved).unwrap().window_frame, Look::Dark);
+    for junk in [json!({"windowFrame": 7}), json!({"windowFrame": "blue"})] {
+        assert_eq!(serde_json::from_value::<UiState>(junk).unwrap().window_frame, Look::Theme);
+    }
+}
+
+/// File › Options has the choice, also while the theme follows the system.
+#[test]
+fn the_options_page_has_the_choice() {
+    let mut h = crate::people_view::testing::window("view.mail");
+    for follow in [json!({"value": "light"}), json!({"value": "system"})] {
+        h.state_mut().execute("ui.theme", follow).unwrap();
+        h.state_mut().execute("ui.backstage", json!({"value": true, "page": "options"})).unwrap();
+        h.run_steps(3);
+        assert!(h.state().hit.rect("optionWindowFrame", 0).is_some_and(|r| r.width() > 0.0));
+    }
 }

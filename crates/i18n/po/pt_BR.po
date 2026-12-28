@@ -5431,7 +5431,7 @@ msgid "DOMAIN\\user or you@example.org; empty for your address"
 msgstr "DOMÍNIO\\usuário ou voce@exemplo.org; vazio para o seu endereço"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Dark"
 msgstr "Escuro"
@@ -10551,7 +10551,7 @@ msgid "Licences"
 msgstr "Licenças"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Light"
 msgstr "Claro"
@@ -11688,17 +11688,17 @@ msgstr "Marcada como lida"
 msgid "Marked on top"
 msgstr "Sinalizados no topo"
 
+#. name
+#: crates/ui-egui/src/window_frame.rs
+#, fuzzy
+msgid "Match MailCraft's theme"
+msgstr "Ajustar ao tema do MailCraft"
+
 #. interface
 #: crates/ui-egui/src/find_replace.rs
 #, fuzzy
 msgid "Match case"
 msgstr "Diferenciar maiúsculas de minúsculas"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Match the window frame to the system's light or dark setting"
-msgstr "Ajustar a moldura da janela à configuração clara ou escura do sistema"
 
 #. date and time
 #: crates/i18n/src/date.rs
@@ -26182,7 +26182,7 @@ msgid "Use my own working hours"
 msgstr "Usar meu próprio horário de trabalho"
 
 #. name
-#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs
+#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Use system setting"
 msgstr "Usar configuração do sistema"
@@ -26778,8 +26778,15 @@ msgstr "Janela"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
-msgid "Window Frame Follows the System"
-msgstr ""
+#, fuzzy
+msgid "Window Frame"
+msgstr "Moldura da janela"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Window frame"
+msgstr "Moldura da janela"
 
 #. interface
 #: crates/ui-egui/src/security.rs

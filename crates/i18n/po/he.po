@@ -5430,7 +5430,7 @@ msgid "DOMAIN\\user or you@example.org; empty for your address"
 msgstr "DOMAIN\\user או you@example.org; יש להשאיר ריק לכתובת החשבון"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Dark"
 msgstr "כהה"
@@ -10552,7 +10552,7 @@ msgid "Licences"
 msgstr "רישיונות"
 
 #. android, interface, name
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt crates/ui-egui/src/theme.rs crates/ui-egui/src/themes/creator.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Light"
 msgstr "בהיר"
@@ -11689,17 +11689,17 @@ msgstr "סומנה כנקראה"
 msgid "Marked on top"
 msgstr "מסומנים למעלה"
 
+#. name
+#: crates/ui-egui/src/window_frame.rs
+#, fuzzy
+msgid "Match MailCraft's theme"
+msgstr "התאמה לערכת הנושא של MailCraft"
+
 #. interface
 #: crates/ui-egui/src/find_replace.rs
 #, fuzzy
 msgid "Match case"
 msgstr "התאמת רישיות"
-
-#. interface
-#: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Match the window frame to the system's light or dark setting"
-msgstr "התאמת מסגרת החלון להגדרה הבהירה או הכהה של המערכת"
 
 #. date and time
 #: crates/i18n/src/date.rs
@@ -26184,7 +26184,7 @@ msgid "Use my own working hours"
 msgstr "שימוש בשעות העבודה שלי"
 
 #. name
-#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs
+#: crates/ui-egui/src/motion.rs crates/ui-egui/src/theme.rs crates/ui-egui/src/window_frame.rs
 #, fuzzy
 msgid "Use system setting"
 msgstr "שימוש בהגדרת המערכת"
@@ -26782,8 +26782,15 @@ msgstr "חלון"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
-msgid "Window Frame Follows the System"
-msgstr ""
+#, fuzzy
+msgid "Window Frame"
+msgstr "מסגרת החלון"
+
+#. interface
+#: crates/ui-egui/src/backstage.rs
+#, fuzzy
+msgid "Window frame"
+msgstr "מסגרת החלון"
 
 #. interface
 #: crates/ui-egui/src/security.rs

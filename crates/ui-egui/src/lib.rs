@@ -1388,9 +1388,9 @@ pub struct UiState {
     /// The owner's accent also in a theme that has one of its own (#1203).
     #[serde(deserialize_with = "theme::lenient_bool")]
     pub own_accent: bool,
-    /// The windows' frames light or dark as the system is, not as MailCraft is ([`window_frame`]).
-    #[serde(deserialize_with = "theme::lenient_bool")]
-    pub system_frame: bool,
+    /// What the windows' frames are light or dark after: MailCraft's theme (the default), the
+    /// system, or neither (#1203).
+    pub window_frame: window_frame::Look,
     /// The greys of the dark theme: neutral (the default) or tinted blue (#1384).
     pub dark_style: theme::DarkStyle,
     /// What the window shows when MailCraft starts: Mail (the default), or the module that was
@@ -1601,7 +1601,7 @@ impl Default for UiState {
             custom_accent: None,
             accent_title_bar: false,
             own_accent: false,
-            system_frame: false,
+            window_frame: window_frame::Look::default(),
             theme_file: String::new(),
             follow: themes::follow::Pair::default(),
             system_dark: false,
@@ -1816,10 +1816,10 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         r#"{"on": true|false} — the accent of `ui.accent` also in a theme that has an accent of its own"#,
     ),
     (
-        "ui.systemFrame",
-        "Window Frame Follows the System",
+        "ui.windowFrame",
+        "Window Frame",
         "File › Options",
-        r#"{"on": true|false} — the frame round the windows light or dark as the system is, not as MailCraft's theme is"#,
+        r#"{"value": "theme"|"system"|"light"|"dark"} — the frame round the windows as MailCraft's theme is, as the system is, or always light or dark"#,
     ),
     ("ui.darkStyle", "Dark Theme Style", "File › Options", r#"{"value": "neutral"|"blue"}"#),
     (
@@ -4278,17 +4278,23 @@ impl MailApp {
                     },
                 }
             }
-            "ui.accentTitleBar" | "ui.ownAccent" | "ui.systemFrame" => match p.get("on").and_then(Value::as_bool) {
+            "ui.accentTitleBar" | "ui.ownAccent" => match p.get("on").and_then(Value::as_bool) {
                 Some(on) => {
                     let kept = match id {
                         "ui.ownAccent" => &mut self.ui.own_accent,
-                        "ui.systemFrame" => &mut self.ui.system_frame,
                         _ => &mut self.ui.accent_title_bar,
                     };
                     *kept = on;
                     Ok(json!({"on": on}))
                 }
                 None => Err("`on` is true or false".into()),
+            },
+            "ui.windowFrame" => match s("value").and_then(window_frame::Look::from_code) {
+                Some(look) => {
+                    self.ui.window_frame = look;
+                    Ok(json!({"value": look.code()}))
+                }
+                None => Err("`value` is theme, system, light or dark".into()),
             },
             "ui.darkStyle" => match s("value").and_then(theme::DarkStyle::from_code) {
                 Some(style) => {
@@ -7349,7 +7355,7 @@ impl MailApp {
         self.ui.system_dark = system == Some(egui::Theme::Dark);
         let choice = themes::choice(&self.ui);
         let preference = choice.preference(system);
-        window_frame::follow(ctx, self.ui.system_frame, preference, system);
+        window_frame::follow(ctx, self.ui.window_frame, preference, system);
         if self.applied_theme != Some((preference, choice)) {
             theme::apply(ctx, preference, &choice);
             self.applied_theme = Some((preference, choice));

@@ -1,1 +1,1 @@
-- The window frame can follow your system's light or dark setting whichever theme MailCraft uses: File › Options › General ([#1203](https://github.com/GITHUB_REPOSITORY/issues/1203)).
+- The window frame can follow your system's light or dark setting, or always be light or dark, whichever theme MailCraft uses: File › Options › General › Window frame ([#1203](https://github.com/GITHUB_REPOSITORY/issues/1203)).
