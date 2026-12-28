@@ -2453,8 +2453,9 @@ pub struct MailApp {
     signature_note: Option<signatures::Note>,
     pub(crate) signature_file_preview: Option<(String, String, Result<mailcraft_model::Signature, String>)>,
     pub(crate) signature_file_history: signature_files::History,
-    /// Why the last theme file wasn't added, shown in File › Options until the next try.
-    pub(crate) theme_note: Option<String>,
+    /// What File › Options says of the last theme file: that it was added under another name, or
+    /// why it wasn't added (the error).
+    pub(crate) theme_note: Option<Result<String, String>>,
     /// File › Signatures › Rename: the name being typed for a signature, until it is kept.
     signature_rename: Option<signatures::Rename>,
     /// The last input the window was given, by kind only (never what was typed), for

@@ -160,6 +160,10 @@ fn why(refused: Refused) -> String {
 pub(crate) fn command(app: &mut MailApp, id: &str, p: &Value) -> Option<Result<Value, String>> {
     let name = || p.get("name").and_then(Value::as_str).ok_or_else(|| "`name` is a theme's name".to_string());
     let none = || tl!("There is no theme with that name.").to_string();
+    // What was said of the last file is old once another theme is used, added or removed.
+    if matches!(id, "ui.useTheme" | "ui.importTheme" | "ui.removeTheme") {
+        app.theme_note = None;
+    }
     Some(match id {
         "ui.themes" => {
             let using = in_use(&app.ui).map(|t| t.name().to_string());
@@ -279,33 +283,38 @@ fn write(_: &str, _: &[u8]) -> Result<(), String> {
 /// Take in the file the owner picked, or say why not.
 ///
 /// The file may have the name of a theme the owner already has: theirs stays, and the file's is
-/// added under another name. The very same theme is only used.
+/// added under another name. A theme that is there already, under either, is only used.
 pub(crate) fn picked(app: &mut MailApp, bytes: Result<Vec<u8>, String>) -> Result<Value, String> {
     let read = bytes.and_then(|bytes| ThemeFile::parse(&bytes).map_err(why));
     let mut same_name = None;
     let r = read.and_then(|theme| {
-        let own = app.ui.themes.iter().find(|t| t.is_named(theme.name()));
-        let Some(own) = own.filter(|t| (t.dark(), t.colors()) != (theme.dark(), theme.colors())) else { return add(app, theme) };
+        let other = |t: &ThemeFile| (t.dark(), t.colors()) != (theme.dark(), theme.colors());
+        let Some(own) = app.ui.themes.iter().find(|t| t.is_named(theme.name()) && other(t)) else { return add(app, theme) };
         let new = theme
-            .renamed(|name| find(&app.ui, name).is_some())
+            .renamed(|name| find(&app.ui, name).is_some_and(other))
             .ok_or_else(|| tl!("You have as many themes as MailCraft keeps. Remove one first.").to_string())?;
-        same_name = Some(own.name().to_string());
+        if find(&app.ui, new.name()).is_none() {
+            same_name = Some(own.name().to_string());
+        }
         add(app, new)
     });
-    app.theme_note = r.as_ref().err().cloned();
-    match &r {
+    // (Options covers the status bar, so what the owner has to know is said there too.)
+    let (said, note) = match &r {
         Ok(v) => {
-            let name = v.get("name").and_then(Value::as_str).unwrap_or_default().to_string();
-            app.status(match &same_name {
-                Some(own) => crate::i18n::fmt(
-                    tl!("You already have a theme named {name}, so this one was added as {new}."),
-                    &[("name", own.as_str()), ("new", name.as_str())],
-                ),
-                None => crate::i18n::fmt(tl!("Added the theme {name}"), &[("name", &name)]),
-            });
+            let name = v.get("name").and_then(Value::as_str).unwrap_or_default();
+            match &same_name {
+                Some(own) => {
+                    let text = tl!("You already have a theme named {name}, so this one was added as {new}.");
+                    let said = crate::i18n::fmt(text, &[("name", own.as_str()), ("new", name)]);
+                    (said.clone(), Some(Ok(said)))
+                }
+                None => (crate::i18n::fmt(tl!("Added the theme {name}"), &[("name", name)]), None),
+            }
         }
-        Err(e) => app.status(e.clone()),
-    }
+        Err(e) => (e.clone(), Some(Err(e.clone()))),
+    };
+    app.theme_note = note;
+    app.status(said);
     r
 }
 
@@ -441,8 +450,10 @@ pub(crate) fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
         app.hit.add("optionCreateTheme", 0, create.rect);
         creator::show(app, ui, &create);
     });
-    if let Some(note) = &app.theme_note {
-        ui.colored_label(t.red, note);
+    match &app.theme_note {
+        Some(Ok(note)) => drop(ui.label(note)),
+        Some(Err(note)) => drop(ui.colored_label(t.red, note)),
+        None => {}
     }
 }
 

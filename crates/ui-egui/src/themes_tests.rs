@@ -190,7 +190,7 @@ fn a_file_that_is_not_a_theme_is_refused_and_said() {
         std::fs::write(&path, bytes).unwrap();
         let mut a = app_picking(&path);
         let _ = a.run("ui.importTheme", json!({}));
-        let note = a.theme_note.clone().unwrap_or_default();
+        let note = a.theme_note.clone().unwrap().unwrap_err();
         assert!(!note.is_empty() && !note.contains("SECRET") && a.ui.themes.is_empty(), "{what}: {note}");
     }
     // Not a file at all, or one that is gone.
@@ -343,6 +343,16 @@ fn a_file_with_the_name_of_an_owners_theme_is_added_beside_it() {
     assert_eq!(a.ui.themes[1].to_value()["colors"], other["colors"]);
     let said = a.status_msg.clone().unwrap().0;
     assert!(said.contains("Night") && said.contains("night 2"), "{said}");
+    assert_eq!(a.theme_note, Some(Ok(said)), "Options covers the status bar");
+    // The same file again: it is there already, and is only used.
+    a.execute("ui.useTheme", json!({"name": "Night"})).unwrap();
+    assert_eq!(a.theme_note, None);
+    a.run("ui.importTheme", json!({})).unwrap();
+    assert_eq!((names(&a), a.ui.theme_file.as_str()), (vec!["Night".into(), "night 2".into()], "night 2"));
+    assert_eq!(a.theme_note, None);
+    // Another one of that name is one more.
+    other["colors"]["surface"] = json!("#203020");
+    std::fs::write(&path, other.to_string()).unwrap();
     a.run("ui.importTheme", json!({})).unwrap();
     assert_eq!(names(&a), ["Night", "night 2", "night 3"]);
 
@@ -351,12 +361,13 @@ fn a_file_with_the_name_of_an_owners_theme_is_added_beside_it() {
     assert_eq!((names(&a).len(), a.ui.theme_file.as_str(), &a.ui.themes[0]), (3, "Night", &own));
 
     // With no room for one more, nothing is lost and it is said.
+    other["colors"]["surface"] = json!("#302020");
     std::fs::write(&path, other.to_string()).unwrap();
     for i in names(&a).len()..MAX_THEMES {
         a.execute("ui.importTheme", json!({"theme": theme(&format!("T{i}"))})).unwrap();
     }
     let _ = a.run("ui.importTheme", json!({}));
-    assert!(a.theme_note.is_some() && a.ui.themes.len() == MAX_THEMES && a.ui.themes[0] == own);
+    assert!(matches!(a.theme_note, Some(Err(_))) && a.ui.themes.len() == MAX_THEMES && a.ui.themes[0] == own);
 }
 
 /// A version of MailCraft that brings a theme with the name of one of the owner's leaves theirs
