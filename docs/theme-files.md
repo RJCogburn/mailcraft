@@ -47,7 +47,7 @@ window's: they aren't part of a theme, and an exported theme doesn't carry them.
 | Color | Where it shows |
 |---|---|
 | `window` | the module bar, the status bar and between the panes |
-| `titleBar` | the title bar, the row of tabs and the edge round the ribbon; the words on them are black or white, whichever reads |
+| `titleBar` | the title bar, the row of tabs and the edge round the ribbon, with a strip of `window` between them and the panes; the words on them are black or white, whichever reads |
 | `panel` | the folder pane. Without it, `window` is used |
 | `surface` | the message list, the reading pane and the calendar |
 | `ribbon` | the ribbon and the menus. Without it, `surface` is used |

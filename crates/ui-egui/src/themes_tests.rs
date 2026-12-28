@@ -324,8 +324,8 @@ fn the_accent_switches_are_saved_and_junk_changes_nothing() {
     assert_eq!((bad.theme, bad.accent_title_bar, bad.own_accent), (Appearance::Dark, false, false));
 }
 
-/// A coloured title bar goes on round the ribbon, so that the two are one piece, and nothing moves
-/// for it; a plain one leaves the ribbon on the window's own colour.
+/// A coloured title bar goes on round the ribbon, so that the two are one piece, and the ribbon
+/// doesn't move for it; a plain one leaves the ribbon on the window's own colour.
 #[test]
 fn a_coloured_title_bar_goes_round_the_ribbon() {
     // The ribbon's sheet, and the colour of what it lies on.
@@ -357,5 +357,43 @@ fn a_coloured_title_bar_goes_round_the_ribbon() {
         h.run_steps(3);
         assert_eq!(ribbon(&h).1, Tokens::get(&h.ctx).canvas, "{ribbon_mode}");
         h.state_mut().execute("ui.highContrast", json!({"on": false})).unwrap();
+    }
+}
+
+/// The colour ends before the panes begin: a strip of the window's own lies between, with the
+/// ribbon shown or collapsed, and there is none under a plain title bar.
+#[test]
+fn a_coloured_title_bar_is_kept_apart_from_the_panes() {
+    // The strips of the window's colour, as wide as the coloured bar, right under something in the bar's.
+    fn strips(h: &crate::people_view::testing::Window) -> usize {
+        let t = Tokens::get(&h.ctx);
+        let rects: Vec<(egui::Rect, egui::Color32)> = h
+            .output()
+            .shapes
+            .iter()
+            .filter_map(|s| match &s.shape {
+                egui::Shape::Rect(r) => Some((r.rect, r.fill)),
+                _ => None,
+            })
+            .collect();
+        let under = |r: &egui::Rect| {
+            rects.iter().any(|(over, fill)| *fill == t.tab_strip && (over.bottom() - r.top()).abs() < 0.5 && (over.width() - r.width()).abs() < 0.5)
+        };
+        rects.iter().filter(|(r, fill)| *fill == t.canvas && (r.height() - 8.0).abs() < 0.5 && under(r)).count()
+    }
+    let mut h = crate::people_view::testing::window("view.mail");
+    for collapsed in [false, true] {
+        assert_eq!(h.state().ui.ribbon_collapsed, collapsed);
+        for value in ["light", "dark", "classicLight"] {
+            h.state_mut().execute("ui.theme", json!({"value": value})).unwrap();
+            for (on, high, wanted) in [(false, false, 0), (true, false, 1), (true, true, 0)] {
+                h.state_mut().execute("ui.accentTitleBar", json!({"on": on})).unwrap();
+                h.state_mut().execute("ui.highContrast", json!({"on": high})).unwrap();
+                h.run_steps(3);
+                assert_eq!(strips(&h), wanted, "{value}, collapsed {collapsed}, coloured {on}, high contrast {high}");
+            }
+            h.state_mut().execute("ui.highContrast", json!({"on": false})).unwrap();
+        }
+        h.state_mut().execute("ui.collapseRibbon", json!({})).unwrap();
     }
 }

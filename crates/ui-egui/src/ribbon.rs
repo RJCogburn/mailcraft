@@ -31,6 +31,8 @@ const TAB_SIZE: f32 = 13.333;
 const SHEET_GAP: f32 = 7.0;
 /// The gap between the tabs and the ribbon.
 const TOP_GAP: f32 = 5.0;
+/// The window's own colour between a coloured title bar, with the ribbon in it, and the panes (#1203).
+const UNDER_COLOUR: f32 = 8.0;
 
 /// The simplified row: the band's height and a button's.
 const BAND_H: f32 = 48.0;
@@ -3015,6 +3017,7 @@ pub fn show(app: &mut MailApp, ui: &mut Ui) {
         }
     }
     if app.ui.ribbon_collapsed {
+        under_colour(ui, egui::Id::unique("ribbon"));
         return;
     }
     let tab = describe(app);
@@ -3159,7 +3162,7 @@ fn band(app: &mut MailApp, ui: &mut Ui, tab: &Tab, id: egui::Id) {
     // main window as in a separate one.)
     let margin = egui::Margin { left: 16, right: (16.0 + MODE_W) as i8, top: (edge + sizes.top_gap) as i8, bottom: (edge + sizes.sheet_gap) as i8 };
     // Where the title bar has a colour of its own, the sheet lies in it: the colour goes on round
-    // the sheet, in the gaps that are there anyway, so nothing moves (#1203).
+    // the sheet, in the gaps that are there anyway, so the ribbon doesn't move (#1203).
     let around = if t.title_band { t.tab_strip } else { t.canvas };
     egui::Panel::top(id)
         .exact_size(height + sizes.top_gap + sizes.sheet_gap)
@@ -3207,6 +3210,20 @@ fn band(app: &mut MailApp, ui: &mut Ui, tab: &Tab, id: egui::Id) {
                 menu_contents(ui, app, Menu::RibbonLayout);
             });
         });
+    under_colour(ui, id);
+}
+
+/// Where the title bar has a colour of its own, a strip of the window's under it (and under the
+/// ribbon, `ribbon` its panel), so that the colour ends before the panes begin (#1203).
+fn under_colour(ui: &mut Ui, ribbon: egui::Id) {
+    let t = Tokens::get(ui.ctx());
+    if t.title_band {
+        egui::Panel::top(ribbon.with("under"))
+            .exact_size(UNDER_COLOUR)
+            .show_separator_line(false)
+            .frame(egui::Frame::NONE.fill(t.canvas))
+            .show(ui, |_| {});
+    }
 }
 
 #[cfg(test)]
