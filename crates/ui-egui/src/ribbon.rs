@@ -298,7 +298,13 @@ pub(crate) fn button_menus(b: &Button<'_>) -> Vec<Menu> {
 /// fit holds plain buttons, which count on the popup shutting for them, so those stay as they are.
 fn menu_popup<'a>(resp: &egui::Response, menus: impl IntoIterator<Item = Menu>) -> egui::Popup<'a> {
     let popup = egui::Popup::menu(resp);
-    if menus.into_iter().any(holds_a_field) { popup.close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside) } else { popup }
+    if menus.into_iter().any(keeps_clicks) { popup.close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside) } else { popup }
+}
+
+/// Whether a click inside `menu` that chooses nothing leaves it open: one in a text field, or on the
+/// scroll bar of the owner's themes (#1203). Every item of such a menu shuts it itself.
+fn keeps_clicks(menu: Menu) -> bool {
+    holds_a_field(menu) || menu == Menu::Theme
 }
 
 /// A menu as an entry of another (a `▾`, a `…`): it opens while it can ([`menu_usable`]), and is
@@ -307,7 +313,7 @@ fn menu_popup<'a>(resp: &egui::Response, menus: impl IntoIterator<Item = Menu>) 
 /// its search is still the owner's to click in (#1493).
 pub(crate) fn submenu(ui: &mut Ui, app: &mut MailApp, name: String, menu: Menu) {
     if menu_usable(app, menu) {
-        if holds_a_field(menu) {
+        if keeps_clicks(menu) {
             let config = egui::containers::menu::MenuConfig::default().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
             egui::containers::menu::MenuButton::new(name).config(config).ui(ui, |ui| {
                 menu_contents(ui, app, menu);

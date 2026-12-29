@@ -459,11 +459,53 @@ fn many_themes_scroll_in_the_ribbons_list() {
     let night_44 = themes::built_in().len() + 44;
     let first = rect(&h, 0).expect("the first theme is in the list");
     assert!(first.width() > 60.0 && rect(&h, night_44).is_none(), "{first:?}");
-    h.get_by_label("Night 44").scroll_to_me();
+    // A click that chooses nothing, as one on the scroll bar, leaves the list open.
+    let between = egui::pos2(first.center().x, first.min.y - 5.0);
+    h.event(egui::Event::PointerMoved(between));
+    h.step();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton { pos: between, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE });
+        h.step();
+    }
+    h.run_steps(4);
+    assert!(rect(&h, 0).is_some(), "still open");
+    // The list follows the arrow keys.
+    h.get_by_label("Night 02").focus();
+    h.run_steps(2);
+    for _ in 3..45 {
+        h.key_press(egui::Key::ArrowDown);
+        h.run_steps(2);
+    }
     h.run_steps(8);
-    let last = rect(&h, night_44).expect("scrolled to");
+    let last = rect(&h, night_44).expect("the list followed the keyboard");
     assert!(h.ctx.content_rect().contains_rect(last), "{last:?}");
     h.get_by_label("Night 44").click();
     h.run_steps(3);
     assert_eq!(h.state().ui.theme_file, "Night 44");
+}
+
+/// The names on an open meeting's lines take the colours of a theme that changes, though both
+/// themes are dark.
+#[test]
+fn the_names_on_a_meeting_take_the_colours_of_a_theme_that_changes() {
+    let _language = crate::i18n::RestoreLanguage::hold();
+    let mut h = crate::people_view::testing::window("view.calendar");
+    let with_text =
+        |color: &str| json!({"theme": {"mailcraftTheme": 1, "name": "Mine", "base": "dark", "colors": {"surface": "#101010", "text": color}}});
+    h.state_mut().execute("ui.importTheme", with_text("#C0C0C0")).unwrap();
+    h.state_mut().execute("ui.dialog", json!({"name": "meeting", "attendees": "Maya Okafor <maya@lumen.example>"})).unwrap();
+    let mut inks = Vec::new();
+    for color in ["#C0C0C0", "#FFFFFF"] {
+        h.state_mut().execute("ui.importTheme", with_text(color)).unwrap();
+        h.run_steps(6);
+        let ink = h.output().shapes.iter().find_map(|s| match &s.shape {
+            egui::Shape::Text(t) if t.galley.text() == "Maya Okafor" && s.clip_rect.is_positive() => {
+                Some(t.galley.job.sections.first()?.format.color)
+            }
+            _ => None,
+        });
+        assert_eq!(ink, Some(Tokens::get(&h.ctx).text), "{color}");
+        inks.push(ink);
+    }
+    assert_ne!(inks[0], inks[1]);
 }

@@ -364,6 +364,10 @@ pub(crate) fn choices(app: &mut MailApp, ui: &mut Ui) {
     egui::ScrollArea::vertical().id_salt("theme-menu").max_height(room).show(ui, |ui| {
         for (i, name) in names.into_iter().enumerate() {
             let row = ui.selectable_label(using.as_deref() == Some(name.as_str()), label(&name));
+            // The arrow keys go through every row, in sight or not: the list follows them.
+            if row.gained_focus() {
+                row.scroll_to_me(None);
+            }
             // (Where it is, for the window's own clicking: only what the list shows of it.)
             let visible = row.rect.intersect(ui.clip_rect());
             if visible.is_positive() {
@@ -371,6 +375,7 @@ pub(crate) fn choices(app: &mut MailApp, ui: &mut Ui) {
             }
             if row.clicked() {
                 let _ = app.run("ui.useTheme", json!({"name": name}));
+                ui.close();
             }
         }
     });

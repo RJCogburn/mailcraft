@@ -1620,13 +1620,14 @@ mod event {
         let was_typed = ui.data(|d| d.get_temp::<bool>(typing)).unwrap_or(false);
         let typed = focused && was_typed;
         // While nobody types in it, it reads as the people it names. (Laid out once for a text,
-        // not every frame: finding a contact's name looks through the contacts.)
+        // not every frame: finding a contact's name looks through the contacts. The colours are
+        // `names_job`'s, which two dark themes may differ in, #1203.)
         let reading = !focused && !text.trim().is_empty();
         let font = egui::TextStyle::Body.resolve(ui.style());
         let names = reading.then(|| {
             use std::hash::{Hash as _, Hasher as _};
             let mut hasher = std::collections::hash_map::DefaultHasher::new();
-            (text.as_str(), s.rev(), t.dark, font.size.to_bits()).hash(&mut hasher);
+            (text.as_str(), s.rev(), t.text, t.text_dim, t.red, font.size.to_bits()).hash(&mut hasher);
             let stamp = hasher.finish();
             let kept = id.with("names");
             match ui.data(|d| d.get_temp::<(u64, egui::text::LayoutJob)>(kept)).filter(|(at, _)| *at == stamp) {
