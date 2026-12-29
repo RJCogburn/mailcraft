@@ -195,8 +195,12 @@ impl Tokens {
         let fill = self.title_bar;
         let ink = black_or_white_on(fill);
         let on = Tokens { text: ink, on_accent: ink, ..*self }.on_band(fill);
+        // What warns on the bar was fitted to the window's sheets, not to this colour: it goes toward
+        // the bar's ink, which reads on all three, only as far as it has to.
+        let reads = |c: &Color32| [fill, on.hover, on.pressed].into_iter().all(|bg| contrast(*c, bg) >= GRAPHIC);
+        let orange = (0..=10u8).map(|k| self.orange.lerp_to_gamma(ink, f32::from(k) / 10.0)).find(reads).unwrap_or(ink);
         // On a bar in the accent File needs no accent of its own to stand out: it is a tab as the
         // others are (as a button it would be the ink on the ink).
-        Tokens { text_disabled: fg_for(fill.lerp_to_gamma(ink, 0.6), &[fill], GRAPHIC), file_tab_fill: false, ..on }
+        Tokens { text_disabled: fg_for(fill.lerp_to_gamma(ink, 0.6), &[fill], GRAPHIC), orange, file_tab_fill: false, ..on }
     }
 }

@@ -461,7 +461,7 @@ fn title_bar_in(app: &mut MailApp, ui: &mut Ui, t: &Tokens, window: Tokens) {
                     let copy_words = room >= if problems { gap + avatar_h.min(PILL) } else { 0.0 };
                     // An account that has to be signed in again (#1556): beside the account's picture.
                     if problems {
-                        crate::sign_in_needed::indicator(app, ui, avatar_h.min(PILL), room);
+                        crate::sign_in_needed::indicator(app, ui, avatar_h.min(PILL), room, &window);
                         ui.add_space(PILL_GAP);
                     }
                     diagnostics_pill(ui, app, avatar_h.min(PILL), copy_words);

@@ -5,6 +5,7 @@
 
 use std::sync::mpsc;
 
+use egui_kittest::kittest::Queryable;
 use mailcraft_engine::Session;
 use mailcraft_model::theme_file::{MAX_BYTES, MAX_THEMES, Part};
 use serde_json::{Value, json};
@@ -172,6 +173,7 @@ fn a_theme_goes_out_to_a_file_and_comes_back() {
     let mut a = app_picking(&path);
     a.execute("ui.importTheme", json!({"theme": theme("Night")})).unwrap();
     a.run("ui.exportTheme", json!({})).unwrap();
+    assert!(a.theme_note.clone().unwrap().unwrap().contains("Night.mailcrafttheme"), "Options covers the status bar");
     a.execute("ui.removeTheme", json!({"name": "Night"})).unwrap();
     a.run("ui.importTheme", json!({})).unwrap();
     assert_eq!(themes::in_use(&a.ui).unwrap().to_value(), theme("Night"));
@@ -424,4 +426,44 @@ fn a_long_name_ends_on_its_card() {
         })
         .collect();
     assert!(!widths.is_empty() && widths.iter().all(|(cut, width)| *cut && *width <= 168.0), "{widths:?}");
+}
+
+/// A theme that couldn't be saved is said on the Options page, which covers the status bar.
+#[test]
+fn a_theme_that_was_not_saved_is_said() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut a = app_picking(&dir.path().join("gone").join("Night.mailcrafttheme"));
+    a.execute("ui.importTheme", json!({"theme": theme("Night")})).unwrap();
+    let _ = a.run("ui.exportTheme", json!({}));
+    assert!(matches!(&a.theme_note, Some(Err(note)) if !note.is_empty()), "{:?}", a.theme_note);
+    // The same when the dialog is answered later, as it is by hand.
+    a.theme_note = None;
+    let gone = dir.path().join("gone").join("Night.mailcrafttheme");
+    assert!(themes::save(&mut a, &gone.to_string_lossy(), b"{}").is_err());
+    assert!(matches!(&a.theme_note, Some(Err(note)) if !note.is_empty()), "{:?}", a.theme_note);
+}
+
+/// The ribbon's list stays in the window however many themes there are, and scrolls to the last.
+#[test]
+fn many_themes_scroll_in_the_ribbons_list() {
+    let mut h = crate::people_view::testing::window("view.mail");
+    for i in 0..45 {
+        h.state_mut().execute("ui.importTheme", json!({"theme": theme(&format!("Night {i:02}"))})).unwrap();
+    }
+    h.state_mut().execute("ui.theme", json!({"value": "light"})).unwrap();
+    h.state_mut().execute("ui.tab", json!({"tab": "View"})).unwrap();
+    h.run_steps(4);
+    h.get_by_label("Interface Theme").click();
+    h.run_steps(4);
+    let rect = |h: &egui_kittest::Harness<'static, MailApp>, i: usize| h.state().hit.rect("themeChoice", i as u64);
+    let night_44 = themes::built_in().len() + 44;
+    let first = rect(&h, 0).expect("the first theme is in the list");
+    assert!(first.width() > 60.0 && rect(&h, night_44).is_none(), "{first:?}");
+    h.get_by_label("Night 44").scroll_to_me();
+    h.run_steps(8);
+    let last = rect(&h, night_44).expect("scrolled to");
+    assert!(h.ctx.content_rect().contains_rect(last), "{last:?}");
+    h.get_by_label("Night 44").click();
+    h.run_steps(3);
+    assert_eq!(h.state().ui.theme_file, "Night 44");
 }

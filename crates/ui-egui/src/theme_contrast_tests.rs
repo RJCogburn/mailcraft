@@ -456,6 +456,11 @@ fn no_theme_file_can_make_the_window_hard_to_read() {
                     }
                 }
             }
+            for (name, bg) in [("title_bar", on.title_bar), ("its hover", on.hover), ("its pressed", on.pressed)] {
+                if t.title_band && ratio(on.orange, bg) < GRAPHIC {
+                    wrong.push(format!("{mode}: the warning on {name}: {:.2}", ratio(on.orange, bg)));
+                }
+            }
             if ratio(on.text_disabled, on.title_bar) < GRAPHIC {
                 wrong.push(format!("{mode}: disabled on the title bar: {:.2}", ratio(on.text_disabled, on.title_bar)));
             }
@@ -470,7 +475,7 @@ fn no_theme_file_can_make_the_window_hard_to_read() {
 /// and over every theme.
 #[test]
 fn a_title_bar_in_the_accent_is_easy_to_read() {
-    let customs = [0x00_00_00, 0xFF_FF_FF, 0xFF_FF_00, 0x00_FF_00, 0xFF_00_00, 0x00_00_FF, 0x80_80_80, 0xFF_88_00_u32];
+    let customs = [0x00_00_00, 0xFF_FF_FF, 0xFF_FF_00, 0x00_FF_00, 0xFF_00_00, 0x00_00_FF, 0x80_80_80, 0xB8_5C_08, 0xFF_88_00_u32];
     let mut accents: Vec<(Accent, Option<Color32>)> = Accent::ALL.into_iter().map(|a| (a, None)).collect();
     accents.extend(customs.map(|c| {
         let [_, r, g, b] = c.to_be_bytes();
@@ -501,6 +506,9 @@ fn a_title_bar_in_the_accent_is_easy_to_read() {
                             if ratio(color, bg) < TEXT {
                                 wrong.push(format!("{i} {accent:?} {custom:?} dark {}: {ink} on {name}: {:.2}", t.dark, ratio(color, bg)));
                             }
+                        }
+                        if ratio(on.orange, bg) < GRAPHIC {
+                            wrong.push(format!("{i} {accent:?} {custom:?} dark {}: the warning on {name}: {:.2}", t.dark, ratio(on.orange, bg)));
                         }
                     }
                     if ratio(on.text_disabled, on.title_bar) < GRAPHIC {

@@ -242,7 +242,14 @@ pub(crate) fn intercept(app: &mut MailApp, id: &str, p: &Value) -> Option<Result
             files::open(app, PURPOSE);
             Some(Ok(json!({"pending": PURPOSE})))
         }
-        "ui.exportTheme" if app.services.download.is_some() || app.services.file_dialog.is_some() => Some(export(app, p)),
+        "ui.exportTheme" if app.services.download.is_some() || app.services.file_dialog.is_some() => {
+            app.theme_note = None;
+            let r = export(app, p);
+            if let Err(e) = &r {
+                app.theme_note = Some(Err(e.clone()));
+            }
+            Some(r)
+        }
         _ => None,
     }
 }
@@ -254,17 +261,25 @@ fn export(app: &mut MailApp, p: &Value) -> Result<Value, String> {
     let name = mailcraft_engine::opening::export_name(theme.name(), EXTENSION);
     if let Some(save) = &app.services.download {
         save(&name, &bytes)?;
-        app.status(crate::i18n::fmt(tl!("Downloaded {name}"), &[("name", &name)]));
+        let said = crate::i18n::fmt(tl!("Downloaded {name}"), &[("name", &name)]);
+        app.theme_note = Some(Ok(said.clone()));
+        app.status(said);
         return Ok(json!({"name": name, "downloaded": true}));
     }
     files::ask(app, files::FileDialogRequest::Save { name }, files::AfterPick::Theme { bytes })
 }
 
-/// Write the theme to where the owner said.
+/// Write the theme to where the owner said, and say on the Options page, which covers the status
+/// bar, whether it was: a theme that wasn't saved may be removed next.
 pub(crate) fn save(app: &mut MailApp, path: &str, bytes: &[u8]) -> Result<Value, String> {
-    write(path, bytes)?;
+    if let Err(e) = write(path, bytes) {
+        app.theme_note = Some(Err(e.clone()));
+        return Err(e);
+    }
     let name = files::file_name(path);
-    app.status(crate::i18n::fmt(tl!("Saved {name}"), &[("name", &name)]));
+    let said = crate::i18n::fmt(tl!("Saved {name}"), &[("name", &name)]);
+    app.theme_note = Some(Ok(said.clone()));
+    app.status(said);
     Ok(json!({"name": name}))
 }
 
@@ -336,16 +351,29 @@ pub(crate) fn read(path: &str) -> Result<Vec<u8>, String> {
     if bytes.len() > MAX_BYTES { Err(why(Refused::TooLarge)) } else { Ok(bytes) }
 }
 
-/// The themes in the ribbon's list, after the appearances.
+/// The most of the ribbon's list the themes take; past it they scroll.
+const CHOICES_MOST: f32 = 320.0;
+
+/// The themes in the ribbon's list, after the appearances. An owner may keep more than a window is
+/// high.
 pub(crate) fn choices(app: &mut MailApp, ui: &mut Ui) {
     ui.separator();
     let using = in_use(&app.ui).map(|t| t.name().to_string());
     let names: Vec<String> = all(&app.ui).map(|t| t.name().to_string()).collect();
-    for name in names {
-        if ui.selectable_label(using.as_deref() == Some(name.as_str()), label(&name)).clicked() {
-            let _ = app.run("ui.useTheme", json!({"name": name}));
+    let room = ui.available_height().clamp(120.0, CHOICES_MOST);
+    egui::ScrollArea::vertical().id_salt("theme-menu").max_height(room).show(ui, |ui| {
+        for (i, name) in names.into_iter().enumerate() {
+            let row = ui.selectable_label(using.as_deref() == Some(name.as_str()), label(&name));
+            // (Where it is, for the window's own clicking: only what the list shows of it.)
+            let visible = row.rect.intersect(ui.clip_rect());
+            if visible.is_positive() {
+                app.hit.add("themeChoice", i as u64, visible);
+            }
+            if row.clicked() {
+                let _ = app.run("ui.useTheme", json!({"name": name}));
+            }
         }
-    }
+    });
 }
 
 /// A theme's name as it is shown. Warm Light says what it is, so it is translated; the others are
