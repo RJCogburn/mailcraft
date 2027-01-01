@@ -15764,7 +15764,7 @@ msgstr "Pagina's:"
 #: crates/ui-egui/src/themes/creator.rs
 #, fuzzy
 msgid "Panel"
-msgstr "Venster"
+msgstr "Paneel"
 
 #. interface
 #: crates/ui-egui/src/printing.rs
