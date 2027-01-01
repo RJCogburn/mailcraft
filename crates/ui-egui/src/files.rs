@@ -1075,7 +1075,10 @@ fn delivered_one(app: &mut MailApp, d: crate::Delivered) {
         return;
     }
     if purpose == crate::themes::PURPOSE {
-        let bytes = d.bytes.map_err(|_| crate::i18n::fmt(tl!("{name} couldn't be read"), &[("name", &d.name)]));
+        let bytes = d.bytes.map_err(|why| match why {
+            crate::Unread::TooLarge => crate::themes::too_large(),
+            _ => crate::i18n::fmt(tl!("{name} couldn't be read"), &[("name", &d.name)]),
+        });
         let _ = crate::themes::picked(app, bytes);
         return;
     }

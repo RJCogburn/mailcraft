@@ -509,3 +509,19 @@ fn the_names_on_a_meeting_take_the_colours_of_a_theme_that_changes() {
     }
     assert_ne!(inks[0], inks[1]);
 }
+
+/// The browser reads nothing of a file larger than a theme is, and the owner is told that it is too
+/// large, as on the desktop; one it couldn't read is said as that.
+#[test]
+fn a_file_too_large_for_a_theme_is_said_as_that_in_the_browser_too() {
+    let _language = crate::i18n::RestoreLanguage::hold();
+    let inbox: crate::Inbox = Default::default();
+    let mut a = app_with(Services { picked: Some(inbox.clone()), ..Services::default() });
+    for (why, said) in
+        [(crate::Unread::TooLarge, "A theme file is at most 16 KB."), (crate::Unread::Failed("gone".into()), "Big.mailcrafttheme couldn't be read")]
+    {
+        inbox.lock().unwrap().push(crate::Delivered::unread("Big.mailcrafttheme".into(), why, themes::PURPOSE, None, 1));
+        crate::files::drain_inbox(&mut a);
+        assert_eq!(a.theme_note, Some(Err(said.to_string())));
+    }
+}

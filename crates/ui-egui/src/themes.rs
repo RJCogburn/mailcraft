@@ -157,6 +157,11 @@ fn why(refused: Refused) -> String {
     }
 }
 
+/// What is said of a file the host didn't read, because it is larger than a theme is.
+pub(crate) fn too_large() -> String {
+    why(Refused::TooLarge)
+}
+
 pub(crate) fn command(app: &mut MailApp, id: &str, p: &Value) -> Option<Result<Value, String>> {
     let name = || p.get("name").and_then(Value::as_str).ok_or_else(|| "`name` is a theme's name".to_string());
     let none = || tl!("There is no theme with that name.").to_string();
