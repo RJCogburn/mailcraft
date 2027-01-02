@@ -25944,7 +25944,7 @@ msgstr "Hiermee verwijdert u alles wat MailCraft op deze computer bewaart: de e-
 #: crates/ui-egui/src/agent_gate.rs
 #, fuzzy
 msgid "This replaces your theme “{name}”, which can't be undone."
-msgstr "Dit vervangt je thema ‘{name}’ en kan niet ongedaan worden gemaakt."
+msgstr "Dit vervangt uw thema “{name}” en kan niet ongedaan worden gemaakt."
 
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
@@ -27930,6 +27930,12 @@ msgstr "U hebt al een thema met de naam {name}, dus dit is toegevoegd als {new}.
 #, fuzzy
 msgid "You already have a theme with that name. Replacing it can't be undone."
 msgstr "U hebt al een thema met die naam. Vervangen kan niet ongedaan worden gemaakt."
+
+#. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "You already have the theme {name}. It is in use now."
+msgstr "U hebt het thema {name} al. Het is nu in gebruik."
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs

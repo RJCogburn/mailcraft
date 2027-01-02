@@ -3366,6 +3366,17 @@ fn what_it_does(s: &Session, id: &str, params: &Value) -> String {
                 "import Public keys from a file {to}{what}: Digital signatures from those addresses are then checked with them (they are never marked Verified)"
             )
         }
+        // (The window's themes, #1203. A call with anything else in it is shown as it came.)
+        "ui.removeTheme" if only(params, "name") && !st("name").trim().is_empty() => {
+            format!("remove your theme {}, which can't be undone", quoted_name(st("name")))
+        }
+        "ui.importTheme" if only(params, "theme") => match params.get("theme").map(mailcraft_model::theme_file::ThemeFile::from_value) {
+            Some(Ok(theme)) => {
+                let base = if theme.dark() { "dark" } else { "light" };
+                format!("add the {base} theme {} and use it", quoted_name(theme.name()))
+            }
+            _ => run_text(label, id, params),
+        },
         "keys.remove" => {
             let wanted = crate::digital_signature::fingerprint_digits(st("fingerprint"));
             let address = st("address").trim().to_lowercase();
@@ -4409,6 +4420,11 @@ fn unsaved_item(params: &Value) -> (String, bool) {
         item.push_str(&format!(" and {}", plural(usize::try_from(more).unwrap_or(usize::MAX), "{n} more window", "{n} more windows")));
     }
     (item, more > 0)
+}
+
+/// Whether `key` is all that `params` has.
+fn only(params: &Value, key: &str) -> bool {
+    params.as_object().is_some_and(|p| p.len() == 1 && p.contains_key(key))
 }
 
 /// A command and its params, as they came.

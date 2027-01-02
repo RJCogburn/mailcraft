@@ -53,8 +53,9 @@ pub enum Part {
     DimInk,
     Border,
     Accent,
-    /// A selected row, and a flagged one.
+    /// A selected row.
     Selection,
+    /// A flagged row.
     Flagged,
 }
 

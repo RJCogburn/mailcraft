@@ -969,6 +969,25 @@ fn a_question_about_adding_a_theme_says_what_it_replaces() {
     }
 }
 
+/// What an agent would do to the owner's themes is asked in words, with the theme's name; a call
+/// with anything else in it is shown whole (#1203).
+#[test]
+fn a_question_about_a_theme_names_it() {
+    let _language = crate::i18n::RestoreLanguage::hold();
+    let theme = json!({"mailcraftTheme": 1, "name": "Dusk", "base": "dark", "colors": {"accent": "#88CCAA"}});
+    let mut a = app();
+    a.execute("ui.importTheme", json!({"theme": theme})).unwrap();
+    let mut asked = |id: &str, params: Value| {
+        let (now, _rx) = agent(&mut a, id, params);
+        assert!(now.is_none(), "{now:?}");
+        a.asking.pop_front().unwrap().what
+    };
+    assert_eq!(asked("ui.removeTheme", json!({"name": "Dusk"})), "remove your theme “Dusk”, which can't be undone");
+    assert_eq!(asked("ui.importTheme", json!({"theme": theme})), "add the dark theme “Dusk” and use it");
+    let more = asked("ui.removeTheme", json!({"name": "Dusk", "also": "Dawn"}));
+    assert!(more.contains("Dusk") && more.contains("Dawn"), "{more}");
+}
+
 /// The line about the theme replaced is in the owner's language, and drawn whole.
 #[test]
 fn what_a_theme_replaces_is_said_in_the_owners_language() {

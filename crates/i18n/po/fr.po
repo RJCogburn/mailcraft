@@ -27934,6 +27934,12 @@ msgid "You already have a theme with that name. Replacing it can't be undone."
 msgstr "Vous avez déjà un thème de ce nom. Son remplacement est irréversible."
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "You already have the theme {name}. It is in use now."
+msgstr "Vous avez déjà le thème {name}. Il est maintenant utilisé."
+
+#. interface
 #: crates/ui-egui/src/reading/remote.rs
 #, fuzzy
 msgid "You always download this sender's pictures, but the mail server didn't confirm that this message came from them, so it is asked first."

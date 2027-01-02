@@ -27575,7 +27575,7 @@ msgstr "Use Enviar/Receber para entrar em {address}"
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "Use Theme"
-msgstr "Utilizar tema"
+msgstr "Usar tema"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -28574,6 +28574,12 @@ msgstr "Já tem um tema chamado {name}, por isso este foi adicionado como {new}.
 #, fuzzy
 msgid "You already have a theme with that name. Replacing it can't be undone."
 msgstr "Já tem um tema com esse nome. A substituição não pode ser anulada."
+
+#. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "You already have the theme {name}. It is in use now."
+msgstr "Já tem o tema {name}. Está agora em uso."
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs

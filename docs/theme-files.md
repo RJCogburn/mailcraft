@@ -32,7 +32,7 @@ window's: they aren't part of a theme, and an exported theme doesn't carry them.
 | Field | What it is |
 |---|---|
 | `mailcraftTheme` | the version of the format: `1` |
-| `name` | 1 to 40 characters. A file with the name of one of your themes is added under another name, such as "Dusk 2"; the names of MailCraft's own are taken |
+| `name` | 1 to 40 characters. A file with the name of a theme that is there, yours or MailCraft's, is added under another name, such as "Dusk 2"; if it is the same theme, nothing is added and the one you have is used |
 | `base` | `light` or `dark`: what the theme starts from |
 | `colors` | any of the colors below, each written `#RRGGBB`. One that is left out comes from the base or is worked out from the others |
 
@@ -72,4 +72,3 @@ theme's contents, never a path.
 
 | Date | Change | What changed |
 |---|---|---|
-| 2026-12-25 | minor | First version (#1203) |

@@ -302,25 +302,28 @@ fn write(_: &str, _: &[u8]) -> Result<(), String> {
 
 /// Take in the file the owner picked, or say why not.
 ///
-/// The file may have the name of a theme the owner already has: theirs stays, and the file's is
-/// added under another name. A theme that is there already, under either, is only used.
+/// The file may have the name of a theme that is there, MailCraft's or the owner's: that one
+/// stays, and the file's is added under another name. A theme that is there already, under
+/// either, is only used.
 pub(crate) fn picked(app: &mut MailApp, bytes: Result<Vec<u8>, String>) -> Result<Value, String> {
     let read = bytes.and_then(|bytes| ThemeFile::parse(&bytes).map_err(why));
-    let mut same_name = None;
+    let (mut same_name, mut there_already) = (None, false);
     let r = read.and_then(|theme| {
         // There already, under its name or any number of it: that one is used.
         let same = |t: &&ThemeFile| (t.dark(), t.colors()) == (theme.dark(), theme.colors());
         let numbered = |t: &ThemeFile| theme.renamed(|name| !t.is_named(name)).is_some();
-        let named = app.ui.themes.iter().find(|t| t.is_named(theme.name()));
+        let named = find(&app.ui, theme.name());
         let there = named.filter(same).or_else(|| app.ui.themes.iter().filter(same).find(|t| numbered(t))).cloned();
         if let Some(there) = there {
-            return add(app, there);
+            there_already = true;
+            app.ui.theme_file = there.name().to_string();
+            return Ok(json!({"name": there.name(), "replaced": false}));
         }
-        let Some(own) = named else { return add(app, theme) };
+        let Some(kept) = named else { return add(app, theme) };
         let new = theme
             .renamed(|name| find(&app.ui, name).is_some())
             .ok_or_else(|| tl!("You have as many themes as MailCraft keeps. Remove one first.").to_string())?;
-        same_name = Some(own.name().to_string());
+        same_name = Some(kept.name().to_string());
         add(app, new)
     });
     // (Options covers the status bar, so what the owner has to know is said there too.)
@@ -328,9 +331,13 @@ pub(crate) fn picked(app: &mut MailApp, bytes: Result<Vec<u8>, String>) -> Resul
         Ok(v) => {
             let name = v.get("name").and_then(Value::as_str).unwrap_or_default();
             match &same_name {
-                Some(own) => {
+                Some(kept) => {
                     let text = tl!("You already have a theme named {name}, so this one was added as {new}.");
-                    let said = crate::i18n::fmt(text, &[("name", own.as_str()), ("new", name)]);
+                    let said = crate::i18n::fmt(text, &[("name", kept.as_str()), ("new", name)]);
+                    (said.clone(), Some(Ok(said)))
+                }
+                None if there_already => {
+                    let said = crate::i18n::fmt(tl!("You already have the theme {name}. It is in use now."), &[("name", name)]);
                     (said.clone(), Some(Ok(said)))
                 }
                 None => (crate::i18n::fmt(tl!("Added the theme {name}"), &[("name", name)]), None),

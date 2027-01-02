@@ -351,7 +351,9 @@ fn a_file_with_the_name_of_an_owners_theme_is_added_beside_it() {
     assert_eq!(a.theme_note, None);
     a.run("ui.importTheme", json!({})).unwrap();
     assert_eq!((names(&a), a.ui.theme_file.as_str()), (vec!["Night".into(), "night 2".into()], "night 2"));
-    assert_eq!(a.theme_note, None);
+    let said = a.status_msg.clone().unwrap().0;
+    assert_eq!(said, "You already have the theme night 2. It is in use now.");
+    assert_eq!(a.theme_note, Some(Ok(said)));
     // Another one of that name is one more.
     other["colors"]["surface"] = json!("#203020");
     std::fs::write(&path, other.to_string()).unwrap();
@@ -385,6 +387,27 @@ fn a_file_with_the_name_of_an_owners_theme_is_added_beside_it() {
     }
     let _ = a.run("ui.importTheme", json!({}));
     assert!(matches!(a.theme_note, Some(Err(_))) && a.ui.themes.len() == MAX_THEMES && a.ui.themes[0] == own);
+}
+
+/// One of MailCraft's own themes, exported, can be imported again: it is there already, and is
+/// only used. Another theme with the name of one comes in under another name.
+#[test]
+fn a_file_with_the_name_of_one_of_mailcrafts_themes_is_taken() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("x.mailcrafttheme");
+    let mut a = app_picking(&path);
+    for own in themes::built_in() {
+        std::fs::write(&path, own.to_value().to_string()).unwrap();
+        a.ui.theme_file.clear();
+        a.run("ui.importTheme", json!({})).unwrap();
+        assert_eq!((a.ui.theme_file.as_str(), a.ui.themes.len()), (own.name(), 0));
+        assert!(matches!(&a.theme_note, Some(Ok(said)) if said.contains(own.name())), "{:?}", a.theme_note);
+    }
+    std::fs::write(&path, theme("slate").to_string()).unwrap();
+    for _ in 0..2 {
+        a.run("ui.importTheme", json!({})).unwrap();
+        assert_eq!((a.ui.theme_file.as_str(), a.ui.themes.len()), ("slate 2", 1));
+    }
 }
 
 /// A version of MailCraft that brings a theme with the name of one of the owner's leaves theirs

@@ -28579,6 +28579,12 @@ msgid "You already have a theme with that name. Replacing it can't be undone."
 msgstr "ამ სახელის თემა უკვე გაქვთ. ჩანაცვლების გაუქმება შეუძლებელია."
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "You already have the theme {name}. It is in use now."
+msgstr "თემა {name} უკვე გაქვთ. ის ახლა გამოიყენება."
+
+#. interface
 #: crates/ui-egui/src/reading/remote.rs
 #, fuzzy
 msgid "You always download this sender's pictures, but the mail server didn't confirm that this message came from them, so it is asked first."

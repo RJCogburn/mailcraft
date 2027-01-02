@@ -1271,7 +1271,7 @@ msgstr "Accento"
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "Accent Color on the Title Bar"
-msgstr "Colore principale sulla barra del titolo"
+msgstr "Colore di accento sulla barra del titolo"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
@@ -20301,7 +20301,7 @@ msgstr "Mostra i Preferiti di Outlook nel riquadro delle cartelle"
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
 msgid "Show the accent color on the title bar"
-msgstr "Mostra il colore principale sulla barra del titolo"
+msgstr "Mostra il colore di accento sulla barra del titolo"
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
@@ -26581,7 +26581,7 @@ msgstr "Non è stato possibile leggere questa attività."
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
 msgid "This theme has its own accent color."
-msgstr "Questo tema ha un proprio colore principale."
+msgstr "Questo tema ha un proprio colore di accento."
 
 #. interface
 #: crates/ui-egui/src/address_book.rs
@@ -27513,7 +27513,7 @@ msgstr "Usalo senza crittografia"
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "Use My Accent Color in Every Theme"
-msgstr "Usa il mio colore principale in ogni tema"
+msgstr "Usa il mio colore di accento in ogni tema"
 
 #. interface
 #: crates/ui-egui/src/lib.rs crates/ui-egui/src/shared_mailboxes.rs
@@ -27576,7 +27576,7 @@ msgstr "Usalo"
 #: crates/ui-egui/src/backstage.rs
 #, fuzzy
 msgid "Use my accent color instead of the theme's"
-msgstr "Usa il mio colore principale invece di quello del tema"
+msgstr "Usa il mio colore di accento invece di quello del tema"
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
@@ -28519,6 +28519,12 @@ msgstr "Esiste già un tema chiamato {name}, quindi questo è stato aggiunto com
 #, fuzzy
 msgid "You already have a theme with that name. Replacing it can't be undone."
 msgstr "Esiste già un tuo tema con questo nome. La sostituzione non può essere annullata."
+
+#. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "You already have the theme {name}. It is in use now."
+msgstr "Il tema {name} esiste già. Ora è in uso."
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs

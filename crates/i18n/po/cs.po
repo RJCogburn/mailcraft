@@ -28643,6 +28643,12 @@ msgid "You already have a theme with that name. Replacing it can't be undone."
 msgstr "Motiv s tímto názvem už máte. Jeho nahrazení nelze vrátit zpět."
 
 #. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "You already have the theme {name}. It is in use now."
+msgstr "Motiv {name} už máte. Nyní se používá."
+
+#. interface
 #: crates/ui-egui/src/reading/remote.rs
 #, fuzzy
 msgid "You always download this sender's pictures, but the mail server didn't confirm that this message came from them, so it is asked first."

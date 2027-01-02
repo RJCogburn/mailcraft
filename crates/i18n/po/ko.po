@@ -22171,7 +22171,7 @@ msgstr "이 테마에 색 설정이 아닌 항목이 있어 추가하지 않았�
 #: crates/ui-egui/src/themes.rs
 #, fuzzy
 msgid "That theme was made for a newer version of MailCraft."
-msgstr "이 테마는 최신 버전의 MailCraft용으로 만들어졌습니다."
+msgstr "이 테마는 더 새로운 버전의 MailCraft용으로 만들어졌습니다."
 
 #. interface
 #: crates/ui-egui/src/spelling.rs
@@ -28513,6 +28513,12 @@ msgstr "이름이 {name}인 테마가 이미 있어 이 테마를 {new}(으)로 
 #, fuzzy
 msgid "You already have a theme with that name. Replacing it can't be undone."
 msgstr "이 이름의 테마가 이미 있습니다. 바꾸면 취소할 수 없습니다."
+
+#. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "You already have the theme {name}. It is in use now."
+msgstr "{name} 테마가 이미 있습니다. 이제 이 테마를 사용합니다."
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs

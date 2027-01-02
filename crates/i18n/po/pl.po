@@ -11253,7 +11253,7 @@ msgstr "Wyświetl zadania"
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "List Themes"
-msgstr "Lista motywów"
+msgstr "Wyświetl motywy"
 
 #. command label
 #: crates/engine/src/cmd/todo.rs
@@ -28641,6 +28641,12 @@ msgstr "Masz już motyw o nazwie {name}, więc ten dodano jako {new}."
 #, fuzzy
 msgid "You already have a theme with that name. Replacing it can't be undone."
 msgstr "Masz już motyw o tej nazwie. Zastąpienia nie można cofnąć."
+
+#. interface
+#: crates/ui-egui/src/themes.rs
+#, fuzzy
+msgid "You already have the theme {name}. It is in use now."
+msgstr "Masz już motyw {name}. Jest teraz używany."
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs
