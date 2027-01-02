@@ -3373,7 +3373,12 @@ fn what_it_does(s: &Session, id: &str, params: &Value) -> String {
         "ui.importTheme" if only(params, "theme") => match params.get("theme").map(mailcraft_model::theme_file::ThemeFile::from_value) {
             Some(Ok(theme)) => {
                 let base = if theme.dark() { "dark" } else { "light" };
-                format!("add the {base} theme {} and use it", quoted_name(theme.name()))
+                // (Every colour it sets, as they are all that tells it from another of its name.)
+                let value = theme.to_value();
+                let colors = value.get("colors").and_then(Value::as_object).into_iter().flatten();
+                let colors = colors.filter_map(|(part, c)| Some(format!("{part} {}", c.as_str()?))).collect::<Vec<_>>().join(", ");
+                let colors = if colors.is_empty() { String::new() } else { format!(" ({colors})") };
+                format!("add the {base} theme {}{colors} and use it", quoted_name(theme.name()))
             }
             _ => run_text(label, id, params),
         },

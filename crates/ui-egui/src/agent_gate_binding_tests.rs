@@ -983,7 +983,7 @@ fn a_question_about_a_theme_names_it() {
         a.asking.pop_front().unwrap().what
     };
     assert_eq!(asked("ui.removeTheme", json!({"name": "Dusk"})), "remove your theme “Dusk”, which can't be undone");
-    assert_eq!(asked("ui.importTheme", json!({"theme": theme})), "add the dark theme “Dusk” and use it");
+    assert_eq!(asked("ui.importTheme", json!({"theme": theme})), "add the dark theme “Dusk” (accent #88CCAA) and use it");
     let more = asked("ui.removeTheme", json!({"name": "Dusk", "also": "Dawn"}));
     assert!(more.contains("Dusk") && more.contains("Dawn"), "{more}");
 }
